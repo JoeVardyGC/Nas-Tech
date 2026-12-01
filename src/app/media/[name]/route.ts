@@ -1,27 +1,27 @@
-import { promises as fs } from 'fs';
-import path from 'path';
-import { UPLOAD_DIR } from '@/lib/catalog/store';
+import { locateMedia, MEDIA_NAME_RE, MEDIA_TYPES } from '@/lib/media';
 
 export const runtime = 'nodejs';
 
-const NAME_RE = /^[0-9a-f-]{36}\.(jpg|png|webp)$/;
-const TYPES: Record<string, string> = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+// File names are random and never reused, so responses can be cached forever.
+const IMMUTABLE = 'public, max-age=31536000, immutable';
 
 /** Serves images uploaded from the admin panel. */
 export async function GET(_req: Request, { params }: { params: { name: string } }) {
-  const match = NAME_RE.exec(params.name);
+  const match = MEDIA_NAME_RE.exec(params.name);
   if (!match) return new Response('Not found', { status: 404 });
-  try {
-    const data = await fs.readFile(path.join(UPLOAD_DIR, params.name));
-    return new Response(data, {
-      headers: {
-        'Content-Type': TYPES[match[1]],
-        // File names are random and never reused, so they can be cached forever.
-        'Cache-Control': 'public, max-age=31536000, immutable',
-        'X-Content-Type-Options': 'nosniff',
-      },
-    });
-  } catch {
-    return new Response('Not found', { status: 404 });
+
+  const found = await locateMedia(params.name);
+  if (!found) return new Response('Not found', { status: 404 });
+
+  if ('url' in found) {
+    // Stored in Supabase: send the browser straight to the public file.
+    return new Response(null, { status: 308, headers: { Location: found.url, 'Cache-Control': IMMUTABLE } });
   }
+  return new Response(new Uint8Array(found.data), {
+    headers: {
+      'Content-Type': MEDIA_TYPES[match[1]],
+      'Cache-Control': IMMUTABLE,
+      'X-Content-Type-Options': 'nosniff',
+    },
+  });
 }

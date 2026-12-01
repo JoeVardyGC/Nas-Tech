@@ -1,9 +1,7 @@
 import { NextResponse } from 'next/server';
-import { promises as fs } from 'fs';
-import path from 'path';
 import { randomUUID } from 'crypto';
 import { isAdmin } from '@/lib/adminSession';
-import { UPLOAD_DIR } from '@/lib/catalog/store';
+import { MEDIA_TYPES, saveMedia } from '@/lib/media';
 
 export const runtime = 'nodejs';
 
@@ -42,8 +40,12 @@ export async function POST(req: Request) {
   }
 
   const name = `${randomUUID()}.${ext}`;
-  await fs.mkdir(UPLOAD_DIR, { recursive: true });
-  await fs.writeFile(path.join(UPLOAD_DIR, name), buf);
+  try {
+    await saveMedia(name, buf, MEDIA_TYPES[ext]);
+  } catch (err) {
+    console.error(err);
+    return NextResponse.json({ error: 'Could not save the photo. Please try again.' }, { status: 500 });
+  }
 
   return NextResponse.json({ url: `/media/${name}` });
 }
