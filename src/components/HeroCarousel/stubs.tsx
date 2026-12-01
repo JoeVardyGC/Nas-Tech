@@ -81,7 +81,7 @@ export function Slide1PS5Master({
       onMouseLeave={handleMouseLeave}
       data-brand-cobalt="#0070F3"
       data-brand-obsidian="#060913"
-      className="relative w-full h-full flex flex-col justify-between pt-2 sm:pt-3 pb-16 sm:pb-20 lg:pb-24 px-10 sm:px-14 lg:px-20 overflow-hidden font-sans select-none"
+      className="relative w-full h-full flex flex-col justify-between pt-2 sm:pt-3 pb-16 sm:pb-16 lg:pb-14 px-10 sm:px-14 lg:px-20 overflow-hidden font-sans select-none"
     >
       {/* Aceternity-inspired Layered Studio Spotlights */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
@@ -106,15 +106,9 @@ export function Slide1PS5Master({
       {/* 1. EYEBROW & MASSIVE DISPLAY HEADLINE */}
       <div className="w-full text-center mt-1 sm:mt-2 z-10 font-sans">
         <p
-          className="text-[8px] sm:text-xs font-bold tracking-[0.22em] sm:tracking-[0.42em] uppercase text-blue-600 font-sans whitespace-pre flex items-center justify-center gap-1"
-          aria-label="THE NEXT GENERATION OF PLAY"
+          className="text-[10px] sm:text-xs font-bold tracking-[0.24em] sm:tracking-[0.36em] uppercase text-blue-600 font-sans"
         >
-          <span>T H E</span>
-          <span>N E X T</span>
-          <span>G E N E R A T I O N</span>
-          <span>O F</span>
-          <span>P L A Y</span>
-          <span className="sr-only">NEXT GENERATION</span>
+          The Next Generation of Play
         </p>
         <div className="py-0.5">
           <h1 className="text-[clamp(2rem,1.25rem+4.5vw,5.5rem)] font-extrabold tracking-[-0.04em] text-slate-950 leading-none whitespace-nowrap drop-shadow-[0_12px_24px_rgba(0,114,245,0.12)] font-sans">
@@ -123,14 +117,14 @@ export function Slide1PS5Master({
         </div>
       </div>
 
-      {/* 2. FLANKING KEYWORDS: CONTROL & THE FUTURE */}
+      {/* 2. FLANKING KEYWORDS: LOCATION & STARTING PRICE */}
       <div className="w-full max-w-5xl lg:max-w-6xl mx-auto px-2 sm:px-6 flex items-center justify-between -mt-1 sm:mt-0 z-10 text-[8.5px] sm:text-[11px] font-bold tracking-[0.2em] sm:tracking-[0.28em] text-slate-600 uppercase font-sans">
         <span className="flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-          CONTROL
+          Sawaba · Kumasi
         </span>
         <span className="flex items-center gap-1.5">
-          THE FUTURE
+          <span className="tabular-nums">PS5 from GH₵ 6,850</span>
           <span className="w-1.5 h-1.5 rounded-full bg-cyan-500" />
         </span>
       </div>
@@ -141,20 +135,15 @@ export function Slide1PS5Master({
         <motion.div
           whileHover={{ y: -4, scale: 1.02 }}
           transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-          className="relative order-2 md:order-1 w-[calc(50%-0.375rem)] max-w-[168px] sm:w-40 md:w-44 lg:w-48 shrink-0"
+          className="relative order-2 md:order-1 w-[calc(50%-0.375rem)] max-w-[168px] sm:max-w-none sm:w-44 md:w-48 lg:w-56 shrink-0"
         >
-          <div className="w-full flex justify-center -mb-1 z-10">
-            <span className="text-blue-600 text-[10px] leading-none drop-shadow-[0_0_8px_rgba(0,114,245,0.6)]">
-              ▼
-            </span>
-          </div>
           <div className="rounded-2xl bg-white/95 backdrop-blur-xl border border-blue-200/90 p-2 sm:p-2.5 shadow-[0_12px_32px_-8px_rgba(0,114,245,0.12),0_2px_6px_rgba(0,0,0,0.03)] hover:border-blue-500/60 hover:shadow-blue-500/15 transition-all duration-300 group">
             {/* Top Micro-Badge */}
-            <div className="flex items-center justify-between mb-1.5 px-0.5">
-              <span className="text-[8px] sm:text-[9px] font-extrabold text-blue-600 uppercase tracking-wider font-sans truncate">
-                PRE-ORDER // 2025
+            <div className="flex items-center justify-between gap-1.5 mb-1.5 px-0.5">
+              <span className="text-[8px] sm:text-[9px] font-extrabold text-blue-600 uppercase tracking-wider font-sans whitespace-nowrap">
+                Pre-order · 2025
               </span>
-              <span className="hidden sm:inline text-[8px] font-bold px-1.5 py-0.2 rounded-full bg-blue-50 text-blue-600 font-sans">
+              <span className="hidden sm:inline shrink-0 text-[8px] font-bold px-1.5 py-0.5 rounded-full bg-blue-50 text-blue-600 font-sans">
                 4K HDR
               </span>
             </div>
@@ -165,6 +154,7 @@ export function Slide1PS5Master({
                 alt="Grand Theft Auto VI GTA VI"
                 fill
                 unoptimized
+                priority
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
                 style={{ objectPosition: '50% 28%' }}
               />
@@ -240,7 +230,7 @@ export function Slide1PS5Master({
             data-testid="explore-ps5"
             onClick={() => scrollToSection('storefront')}
             aria-label="Explore Our Consoles"
-            className="shimmer-button-luxury mt-1.5 sm:mt-3 mb-1 inline-flex items-center space-x-2 px-5 sm:px-6 py-2 sm:py-2.5 rounded-full text-white font-bold text-xs sm:text-sm tracking-wider shadow-xl hover:shadow-[0_0_30px_rgba(0,114,245,0.45)] transition-all duration-300 font-sans border border-white/20"
+            className="shimmer-button-luxury mt-4 sm:mt-6 lg:mt-8 mb-1 inline-flex items-center space-x-2 px-5 sm:px-6 py-2 sm:py-2.5 rounded-full text-white font-bold text-xs sm:text-sm tracking-wider shadow-xl hover:shadow-[0_0_30px_rgba(0,114,245,0.45)] transition-all duration-300 font-sans border border-white/20"
           >
             <Gamepad className="w-3.5 h-3.5 text-white stroke-[2.4]" />
             <span className="font-sans">Explore Our Consoles</span>
@@ -251,20 +241,15 @@ export function Slide1PS5Master({
         <motion.div
           whileHover={{ y: -4, scale: 1.02 }}
           transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-          className="relative order-3 w-[calc(50%-0.375rem)] max-w-[168px] sm:w-40 md:w-44 lg:w-48 shrink-0"
+          className="relative order-3 w-[calc(50%-0.375rem)] max-w-[168px] sm:max-w-none sm:w-44 md:w-48 lg:w-56 shrink-0"
         >
-          <div className="w-full flex justify-center -mb-1 z-10">
-            <span className="text-blue-600 text-[10px] leading-none drop-shadow-[0_0_8px_rgba(0,114,245,0.6)]">
-              ▼
-            </span>
-          </div>
           <div className="rounded-2xl bg-white/95 backdrop-blur-xl border border-blue-200/90 p-2 sm:p-2.5 shadow-[0_12px_32px_-8px_rgba(0,114,245,0.12),0_2px_6px_rgba(0,0,0,0.03)] hover:border-blue-500/60 hover:shadow-blue-500/15 transition-all duration-300 group">
             {/* Top Micro-Badge */}
-            <div className="flex items-center justify-between mb-1.5 px-0.5">
-              <span className="text-[8px] sm:text-[9px] font-extrabold text-blue-600 uppercase tracking-wider font-sans truncate">
-                PRE-ORDER // 2026
+            <div className="flex items-center justify-between gap-1.5 mb-1.5 px-0.5">
+              <span className="text-[8px] sm:text-[9px] font-extrabold text-blue-600 uppercase tracking-wider font-sans whitespace-nowrap">
+                Pre-order · 2026
               </span>
-              <span className="hidden sm:inline text-[8px] font-bold px-1.5 py-0.2 rounded-full bg-blue-50 text-blue-600 font-sans">
+              <span className="hidden sm:inline shrink-0 text-[8px] font-bold px-1.5 py-0.5 rounded-full bg-blue-50 text-blue-600 font-sans">
                 HYPERMOTION
               </span>
             </div>
@@ -464,7 +449,7 @@ export function Slide2DualSenseColorways({
 
   // Clockwise 3-second auto-interchange around the consoles
   useEffect(() => {
-    if (!isActive || isHoveredConsole) return;
+    if (!isActive) return;
     const timer = setInterval(() => {
       setSelectedConsole((prev) => {
         const currIdx = CLOCKWISE_CONSOLE_IDS.indexOf(prev);
@@ -473,7 +458,7 @@ export function Slide2DualSenseColorways({
       });
     }, 3000);
     return () => clearInterval(timer);
-  }, [isActive, isHoveredConsole]);
+  }, [isActive]);
 
   const consoleModels = [
     {
@@ -613,16 +598,10 @@ export function Slide2DualSenseColorways({
       {/* 1. EYEBROW & DISPLAY HEADLINE (Matching Slide 1 Structure, Suited to Active Console Color) */}
       <div className="w-full text-center mt-1 sm:mt-2 z-10 font-sans">
         <p
-          className="text-[8px] sm:text-xs font-bold tracking-[0.22em] sm:tracking-[0.42em] uppercase font-sans whitespace-pre flex items-center justify-center gap-1 transition-colors duration-300"
+          className="text-[10px] sm:text-xs font-bold tracking-[0.24em] sm:tracking-[0.36em] uppercase font-sans transition-colors duration-300"
           style={{ color: activeConsole.accentHex }}
-          aria-label="THE NEXT GENERATION OF PLAY"
         >
-          <span>T H E</span>
-          <span>N E X T</span>
-          <span>G E N E R A T I O N</span>
-          <span>O F</span>
-          <span>P L A Y</span>
-          <span className="sr-only">NEXT GENERATION</span>
+          The Next Generation of Play
         </p>
         <div className="py-0.5">
           <h2
@@ -1095,7 +1074,7 @@ export function Slide3CollectorSeries({
 
   // Clockwise 3-second auto-interchange around the collector gamepads
   useEffect(() => {
-    if (!isActive || isHoveredGamepad) return;
+    if (!isActive) return;
     const timer = setInterval(() => {
       setSelectedTeam((prev) => {
         const currIdx = CLOCKWISE_TEAM_IDS.indexOf(prev);
@@ -1104,7 +1083,7 @@ export function Slide3CollectorSeries({
       });
     }, 3000);
     return () => clearInterval(timer);
-  }, [isActive, isHoveredGamepad]);
+  }, [isActive]);
 
   const handlePrevTeam = () => {
     setSelectedTeam((prev) => {
@@ -1208,16 +1187,10 @@ export function Slide3CollectorSeries({
       {/* 1. EYEBROW & DISPLAY HEADLINE (Matching Slide 1 & 2 Structure, Suited to Active Team Color) */}
       <div className="w-full text-center mt-1 sm:mt-2 z-10 font-sans">
         <p
-          className="text-[8px] sm:text-xs font-bold tracking-[0.22em] sm:tracking-[0.42em] uppercase font-sans whitespace-pre flex items-center justify-center gap-1 transition-colors duration-300"
+          className="text-[10px] sm:text-xs font-bold tracking-[0.24em] sm:tracking-[0.36em] uppercase font-sans transition-colors duration-300"
           style={{ color: activeTeam.accentHex }}
-          aria-label="THE NEXT GENERATION OF PLAY"
         >
-          <span>T H E</span>
-          <span>N E X T</span>
-          <span>G E N E R A T I O N</span>
-          <span>O F</span>
-          <span>P L A Y</span>
-          <span className="sr-only">NEXT GENERATION</span>
+          The Next Generation of Play
         </p>
         <div className="py-0.5">
           <h2
@@ -1609,12 +1582,12 @@ export function Slide4GamesArchive({
 
   // Auto-scroll the game cards every 3 seconds when active and not hovered
   useEffect(() => {
-    if (!isActive || isHoveredShelf) return;
+    if (!isActive) return;
     const interval = setInterval(() => {
       setActiveGameIndex((prev) => (prev + 1) % showcaseGames.length);
     }, 3000);
     return () => clearInterval(interval);
-  }, [isActive, isHoveredShelf, showcaseGames.length]);
+  }, [isActive, showcaseGames.length]);
 
   const currentGame = showcaseGames[activeGameIndex];
 
@@ -1638,15 +1611,9 @@ export function Slide4GamesArchive({
       {/* 1. EYEBROW & DISPLAY HEADLINE (Visible on Mobile, Hidden on PC view per user request) */}
       <div className="w-full text-center mt-1 sm:mt-2 z-10 font-sans md:hidden">
         <p
-          className="text-[8px] sm:text-xs font-bold tracking-[0.22em] sm:tracking-[0.42em] uppercase font-sans whitespace-pre flex items-center justify-center gap-1 transition-colors duration-300 text-blue-600"
-          aria-label="THE NEXT GENERATION OF PLAY"
+          className="text-[10px] sm:text-xs font-bold tracking-[0.24em] sm:tracking-[0.36em] uppercase font-sans transition-colors duration-300 text-blue-600"
         >
-          <span>T H E</span>
-          <span>N E X T</span>
-          <span>G E N E R A T I O N</span>
-          <span>O F</span>
-          <span>P L A Y</span>
-          <span className="sr-only">NEXT GENERATION</span>
+          The Next Generation of Play
         </p>
         <div className="py-0.5">
           <h2

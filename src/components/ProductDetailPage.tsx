@@ -4,7 +4,7 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Product, ProductCategory } from '@/types';
-import { PRODUCTS } from '@/data/products';
+import { useCatalog } from '@/context/CatalogContext';
 import { useCart } from '@/context/CartContext';
 import { useWhatsApp } from '@/context/WhatsAppContext';
 import CategoryFilter from '@/components/CategoryFilter';
@@ -35,6 +35,7 @@ interface ProductDetailPageProps {
 
 export default function ProductDetailPage({ product }: ProductDetailPageProps) {
   const { addToCart, formatGHS, setIsCartOpen } = useCart();
+  const { products } = useCatalog();
   const { requestWhatsApp } = useWhatsApp();
 
   // State
@@ -80,7 +81,7 @@ export default function ProductDetailPage({ product }: ProductDetailPageProps) {
 
   // Filtered Related Products displayed "down there"
   const relatedProducts = useMemo(() => {
-    return PRODUCTS.filter((item) => {
+    return products.filter((item) => {
       if (item.id === product.id) return false;
 
       // Category matching
@@ -104,7 +105,7 @@ export default function ProductDetailPage({ product }: ProductDetailPageProps) {
 
       return true;
     }).slice(0, 8);
-  }, [product.id, selectedCategory, selectedCondition, searchQuery]);
+  }, [products, product.id, selectedCategory, selectedCondition, searchQuery]);
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 font-sans pb-24">

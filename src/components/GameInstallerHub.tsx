@@ -2,12 +2,12 @@
 
 import React, { useState, useMemo } from 'react';
 import {
-  INSTALLABLE_GAMES,
   InstallableGame,
   GamePlatformCategory,
   gameToProduct,
 } from '@/data/servicesData';
 import { useCart } from '@/context/CartContext';
+import { useCatalog } from '@/context/CatalogContext';
 import { useWhatsApp } from '@/context/WhatsAppContext';
 import {
   HardDrive,
@@ -39,12 +39,14 @@ const CATEGORIES: FilterCategory[] = [
 
 export default function GameInstallerHub() {
   const { addToCart, formatGHS } = useCart();
+  const { games: INSTALLABLE_GAMES } = useCatalog();
   const { requestWhatsApp } = useWhatsApp();
 
   const [activeCategory, setActiveCategory] = useState<FilterCategory>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedSpecsId, setExpandedSpecsId] = useState<string | null>(null);
   const [justAddedId, setJustAddedId] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
   // Filtered games calculation
   const filteredGames = useMemo(() => {
@@ -62,7 +64,15 @@ export default function GameInstallerHub() {
 
       return matchesCategory && matchesSearch;
     });
-  }, [activeCategory, searchQuery]);
+  }, [INSTALLABLE_GAMES, activeCategory, searchQuery]);
+
+  // Keep the page short: show the first few until the visitor asks for more.
+  // Searching or picking a platform shows every match.
+  const INITIAL_VISIBLE = 8;
+  const isFiltering = activeCategory !== 'ALL' || searchQuery.trim() !== '';
+  const visibleGames =
+    showAll || isFiltering ? filteredGames : filteredGames.slice(0, INITIAL_VISIBLE);
+  const hiddenCount = filteredGames.length - visibleGames.length;
 
   // Category counts badge
   const categoryCounts = useMemo(() => {
@@ -73,7 +83,7 @@ export default function GameInstallerHub() {
       }
     });
     return counts;
-  }, []);
+  }, [INSTALLABLE_GAMES]);
 
   const handleAddToCart = (e: React.MouseEvent, game: InstallableGame) => {
     e.stopPropagation();
@@ -118,15 +128,15 @@ export default function GameInstallerHub() {
       {/* 1. SECTION HEADER (Light eyebrow + Bold display title) */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-200/90 pb-6">
         <div className="space-y-2 max-w-3xl">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[11px] font-bold tracking-wider uppercase font-sans">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold font-sans">
             <HardDrive className="w-3.5 h-3.5" />
-            <span>SAWABA, KUMASI • IN-SHOP DIGITAL PRE-LOAD ARCHIVE</span>
+            <span>Installed in-shop at Sawaba, Kumasi</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight">
-            AVAILABLE GAMES & DIRECT PRE-LOADS
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight text-balance">
+            Games we can install for you
           </h2>
-          <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-            Browse our full archive of console, PC, and mobile titles below. Pick your games, verify your system requirements, and either <strong>add them to your cart</strong> or order directly on WhatsApp. Bring your console, gaming laptop, or external hard drive to our shop in <strong>Sawaba, near St. Patrick Hotel, Kumasi</strong> for fast, in-person installation!
+          <p className="text-slate-600 text-sm leading-relaxed max-w-prose">
+            Pick your titles, check they fit your system, then add them to your cart or order on WhatsApp. Bring your console, gaming laptop or external drive to our shop in <strong>Sawaba, near St. Patrick Hotel</strong> and we&apos;ll install them while you wait.
           </p>
         </div>
 
@@ -136,9 +146,9 @@ export default function GameInstallerHub() {
             <Layers className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Archive Library</div>
+            <div className="text-xs text-slate-500 font-semibold">Ready to install</div>
             <div className="text-lg font-black text-slate-900">
-              {INSTALLABLE_GAMES.length} <span className="text-xs font-semibold text-blue-600">TITLES READY</span>
+              {INSTALLABLE_GAMES.length} <span className="text-xs font-semibold text-blue-600">titles</span>
             </div>
           </div>
         </div>
@@ -147,21 +157,22 @@ export default function GameInstallerHub() {
       {/* 2. CATEGORY FILTERS & SEARCH BAR */}
       <div className="space-y-4">
         {/* Category Filters Row */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="no-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0 flex items-center gap-2 overflow-x-auto sm:flex-wrap sm:overflow-visible pb-1 sm:pb-0">
           {CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat;
             return (
               <button
                 key={cat}
                 type="button"
+                aria-pressed={isActive}
                 onClick={() => setActiveCategory(cat)}
-                className={`relative px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-2 shadow-2xs ${
+                className={`relative shrink-0 whitespace-nowrap px-4 py-2 rounded-xl text-xs font-bold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 flex items-center space-x-2 shadow-2xs ${
                   isActive
                     ? 'bg-slate-950 text-white shadow-md shadow-slate-900/20 scale-[1.02]'
                     : 'bg-slate-50 hover:bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 hover:border-slate-300'
                 }`}
               >
-                <span>{cat === 'ALL' ? 'ALL GAMES' : cat}</span>
+                <span>{cat === 'ALL' ? 'All games' : cat}</span>
                 <span
                   className={`px-1.5 py-0.5 rounded-full text-[10px] font-black tabular-nums ${
                     isActive
@@ -223,8 +234,8 @@ export default function GameInstallerHub() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-          {filteredGames.map((game) => {
+        <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
+          {visibleGames.map((game) => {
             const isSpecsExpanded = expandedSpecsId === game.id;
             const isJustAdded = justAddedId === game.id;
 
@@ -244,26 +255,26 @@ export default function GameInstallerHub() {
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
 
                   {/* Top Category Badge */}
-                  <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
-                    <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-950/90 text-white backdrop-blur-xs border border-white/20 shadow-xs">
+                  <div className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 flex flex-wrap gap-1.5">
+                    <span className="px-1.5 sm:px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-slate-950/90 text-white backdrop-blur-xs border border-white/20 shadow-xs">
                       {game.platformCategory}
                     </span>
                     {game.badge && (
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-amber-500 text-slate-950 shadow-xs">
+                      <span className="hidden sm:inline px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-amber-500 text-slate-950 shadow-xs">
                         {game.badge}
                       </span>
                     )}
                   </div>
 
                   {/* Top Right File Size Tag */}
-                  <div className="absolute top-2.5 right-2.5">
-                    <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-blue-600 text-white shadow-xs">
+                  <div className="absolute top-2 right-2 sm:top-2.5 sm:right-2.5">
+                    <span className="px-1.5 sm:px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] font-black bg-blue-600 text-white shadow-xs">
                       {game.sizeGB} GB
                     </span>
                   </div>
 
                   {/* Bottom Platforms Overlay */}
-                  <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-[11px] text-white">
+                  <div className="absolute bottom-1.5 sm:bottom-2 left-2 sm:left-2.5 right-2 sm:right-2.5 flex items-center justify-between text-[10px] sm:text-[11px] text-white">
                     <span className="font-semibold truncate drop-shadow-sm">
                       {game.platforms.join(' • ')}
                     </span>
@@ -274,17 +285,20 @@ export default function GameInstallerHub() {
                 </div>
 
                 {/* Body: Title, Price & Synopsis */}
-                <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
+                <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2 sm:space-y-3">
                   <div className="space-y-1.5">
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-extrabold text-sm text-slate-950 group-hover:text-blue-600 transition-colors line-clamp-1 leading-snug">
+                      <h3
+                        title={game.title}
+                        className="font-extrabold text-[13px] sm:text-sm text-slate-950 group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug min-h-[2.75em] max-h-[2.75em]"
+                      >
                         {game.title}
                       </h3>
                     </div>
 
                     {/* Price in Ghanaian Cedis */}
-                    <div className="flex items-baseline space-x-2">
-                      <span className="text-base font-black text-blue-700 font-sans tracking-tight">
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                      <span className="text-[15px] sm:text-base font-black text-blue-700 font-sans tracking-tight">
                         {formatGHS(game.installPriceGHS)}
                       </span>
                       {game.originalPriceGHS && (
@@ -292,12 +306,12 @@ export default function GameInstallerHub() {
                           {formatGHS(game.originalPriceGHS)}
                         </span>
                       )}
-                      <span className="text-[10px] text-slate-500 font-semibold uppercase">
-                        • Direct In-Shop Install
+                      <span className="hidden sm:inline text-[11px] text-slate-500 font-medium whitespace-nowrap">
+                        installed in-shop
                       </span>
                     </div>
 
-                    <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                    <p className="hidden sm:block text-xs text-slate-600 line-clamp-2 leading-relaxed">
                       {game.details}
                     </p>
                   </div>
@@ -311,17 +325,18 @@ export default function GameInstallerHub() {
                     >
                       <span className="flex items-center space-x-1.5">
                         <Cpu className="w-3.5 h-3.5 text-blue-600" />
-                        <span>System Requirements:</span>
+                        <span className="sm:hidden">Specs</span>
+                        <span className="hidden sm:inline">System Requirements:</span>
                       </span>
                       <span className="flex items-center text-[10px] text-blue-600 font-bold">
                         {isSpecsExpanded ? (
                           <>
-                            <span>Hide Specs</span>
+                            <span className="hidden sm:inline">Hide Specs</span><span className="sm:hidden">Hide</span>
                             <ChevronUp className="w-3.5 h-3.5 ml-0.5" />
                           </>
                         ) : (
                           <>
-                            <span>View Specs</span>
+                            <span className="hidden sm:inline">View Specs</span><span className="sm:hidden">View</span>
                             <ChevronDown className="w-3.5 h-3.5 ml-0.5" />
                           </>
                         )}
@@ -356,15 +371,17 @@ export default function GameInstallerHub() {
                         )}
                       </div>
                     ) : (
-                      <div className="flex items-center gap-1.5 text-[10px] text-slate-500 truncate">
-                        <span className="px-1.5 py-0.5 rounded bg-slate-100 font-semibold">{game.systemRequirements.ram} RAM</span>
+                      <div className="hidden sm:flex flex-wrap items-start gap-1.5 text-[11px] text-slate-600">
+                        <span className="px-1.5 py-0.5 rounded bg-slate-100 font-semibold">
+                          {/RAM/i.test(game.systemRequirements.ram) ? game.systemRequirements.ram : `${game.systemRequirements.ram} RAM`}
+                        </span>
                         <span className="px-1.5 py-0.5 rounded bg-slate-100 font-semibold">{game.systemRequirements.storage}</span>
                       </div>
                     )}
                   </div>
 
                   {/* 4. ACTION BUTTONS: ADD TO CART & ORDER ON WHATSAPP */}
-                  <div className="grid grid-cols-2 gap-2 pt-2">
+                  <div className="grid grid-cols-[1fr_auto] sm:grid-cols-2 gap-1.5 sm:gap-2 pt-1 sm:pt-2">
                     <button
                       type="button"
                       onClick={(e) => handleAddToCart(e, game)}
@@ -377,12 +394,13 @@ export default function GameInstallerHub() {
                       {isJustAdded ? (
                         <>
                           <Check className="w-3.5 h-3.5 stroke-[3]" />
-                          <span>Added!</span>
+                          <span>Added</span>
                         </>
                       ) : (
                         <>
                           <ShoppingCart className="w-3.5 h-3.5" />
-                          <span>Add to Cart</span>
+                          <span className="sm:hidden">Add</span>
+                          <span className="hidden sm:inline">Add to Cart</span>
                         </>
                       )}
                     </button>
@@ -390,10 +408,11 @@ export default function GameInstallerHub() {
                     <button
                       type="button"
                       onClick={(e) => handleDirectWhatsApp(e, game)}
-                      className="w-full py-2.5 px-2 rounded-xl text-xs font-extrabold bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-300 hover:border-emerald-600 transition-all flex items-center justify-center space-x-1.5 shadow-2xs"
+                      aria-label={`Order ${game.title} on WhatsApp`}
+                      className="w-full py-2.5 px-2.5 sm:px-2 rounded-xl text-xs font-extrabold bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-300 hover:border-emerald-600 transition-all flex items-center justify-center space-x-1.5 shadow-2xs"
                     >
                       <WhatsAppIcon colored={false} className="w-3.5 h-3.5 shrink-0" />
-                      <span>WhatsApp</span>
+                      <span className="hidden sm:inline">WhatsApp</span>
                     </button>
                   </div>
                 </div>
@@ -403,15 +422,42 @@ export default function GameInstallerHub() {
         </div>
       )}
 
+      {(hiddenCount > 0 || (showAll && !isFiltering && filteredGames.length > INITIAL_VISIBLE)) && (
+        <div className="flex justify-center">
+          <button
+            type="button"
+            onClick={() => {
+              if (showAll) {
+                document.getElementById('installations')?.scrollIntoView({ behavior: 'smooth' });
+              }
+              setShowAll((v) => !v);
+            }}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white border border-slate-300 hover:border-blue-500 hover:text-blue-700 text-slate-800 text-sm font-bold shadow-xs transition-colors"
+          >
+            {showAll ? (
+              <>
+                <ChevronUp className="w-4 h-4" />
+                <span>Show fewer games</span>
+              </>
+            ) : (
+              <>
+                <ChevronDown className="w-4 h-4" />
+                <span>Show all {filteredGames.length} games ({hiddenCount} more)</span>
+              </>
+            )}
+          </button>
+        </div>
+      )}
+
       {/* 5. SHOP WALK-IN INSTRUCTIONS FOOTER */}
       <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-blue-50/80 via-indigo-50/80 to-slate-50 border border-blue-200/80 flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="space-y-1 text-center md:text-left">
           <div className="text-sm font-extrabold text-slate-900 flex items-center space-x-2 justify-center md:justify-start">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-            <span>Ready to Install Games On-the-Spot in Kumasi</span>
+            <span className="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true" />
+            <span>Walk in and we&apos;ll install on the spot</span>
           </div>
           <p className="text-xs text-slate-600 max-w-2xl">
-            Visit <strong>Nas Tech</strong> at <strong>Sawaba near St. Patrick Hotel, Kumasi</strong> with your PlayStation, Xbox, gaming laptop, or external hard drive. We test every installation before you walk out!
+            Bring your PlayStation, Xbox, gaming laptop or external drive to <strong>Sawaba, near St. Patrick Hotel, Kumasi</strong>. We test every game before you leave.
           </p>
         </div>
 
@@ -422,10 +468,10 @@ export default function GameInstallerHub() {
               note: 'I want to know your current queue and how soon I can bring my device in.',
             });
           }}
-          className="flex items-center space-x-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs uppercase tracking-wider shadow-md shadow-emerald-600/25 transition-all active:scale-95 shrink-0"
+          className="flex items-center space-x-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/25 transition-all active:scale-95 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
         >
           <WhatsAppIcon colored className="w-4 h-4 shrink-0" />
-          <span>Chat With Our Game Tech</span>
+          <span>Chat with our game tech</span>
         </button>
       </div>
     </section>

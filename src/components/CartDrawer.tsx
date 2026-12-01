@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { useCart } from '@/context/CartContext';
-import { loadCustomer, saveCustomer } from '@/lib/whatsapp';
+import { loadCustomer, saveCustomer, REPAIR_WHATSAPP_LINK } from '@/lib/whatsapp';
 import {
   X,
   Trash2,
@@ -77,6 +77,10 @@ export default function CartDrawer() {
 
   const scrollToSection = (id: string) => {
     setIsCartOpen(false);
+    if (id === 'repairs') {
+      window.open(REPAIR_WHATSAPP_LINK, '_blank', 'noopener,noreferrer');
+      return;
+    }
     setTimeout(() => {
       const el = document.getElementById(id);
       if (el) {

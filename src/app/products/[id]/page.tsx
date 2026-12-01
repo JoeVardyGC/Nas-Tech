@@ -1,4 +1,4 @@
-import Page, { generateStaticParams, generateMetadata } from '../../product/[id]/page';
+import Page, { generateMetadata } from '../../product/[id]/page';
 
-export { generateStaticParams, generateMetadata };
+export { generateMetadata };
 export default Page;

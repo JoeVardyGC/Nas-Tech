@@ -1,7 +1,7 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
-import { PRODUCTS } from '@/data/products';
+import { getProduct } from '@/lib/catalog/store';
 import ProductDetailPage from '@/components/ProductDetailPage';
 
 interface PageProps {
@@ -10,14 +10,8 @@ interface PageProps {
   };
 }
 
-export function generateStaticParams() {
-  return PRODUCTS.map((product) => ({
-    id: product.id,
-  }));
-}
-
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const product = PRODUCTS.find((p) => p.id === params.id);
+  const product = await getProduct(params.id);
   if (!product) {
     return {
       title: 'Product Not Found | Nas Tech',
@@ -35,8 +29,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default function Page({ params }: PageProps) {
-  const product = PRODUCTS.find((p) => p.id === params.id);
+export default async function Page({ params }: PageProps) {
+  const product = await getProduct(params.id);
 
   if (!product) {
     notFound();

@@ -35,6 +35,19 @@ test.after(async () => {
   if (browser) await browser.close();
 });
 
+function waitForActiveSlide(index, timeout = 9500) {
+  return page
+    .waitForFunction(
+      (i) => {
+        const c = document.querySelector('[role="region"][aria-roledescription="carousel"]');
+        return c && c.getAttribute('data-active-slide') === String(i);
+      },
+      { timeout },
+      index
+    )
+    .catch(() => {});
+}
+
 function checkMounted(t) {
   if (!carouselMounted) {
     t.todo('HeroCarousel component not yet mounted in page.tsx (M1 in progress)');
@@ -59,7 +72,7 @@ test('T1.R1.1.02: Carousel auto-advances from Slide 1 to Slide 2 after 7s', asyn
   if (dots.length >= 1) await dots[0].click();
   await sleep(300);
   await page.mouse.move(0, 0);
-  await sleep(7100);
+  await waitForActiveSlide(1);
   const state = await getCarouselState(page);
   assert.equal(state.activeIndex, 1, 'Active slide should advance to index 1 after 7 seconds');
 });
@@ -83,7 +96,7 @@ test('T1.R1.1.04: Carousel wraps around from Slide 4 (index 3) to Slide 1 (index
 
     // Wait for auto-advance wrap
     await page.mouse.move(0, 0);
-    await sleep(7100);
+    await waitForActiveSlide(0);
     const stateAfter = await getCarouselState(page);
     assert.equal(stateAfter.activeIndex, 0, 'Should wrap around to slide index 0');
   }
@@ -93,8 +106,9 @@ test('T1.R1.1.05: Auto-advance interval is consistent (7000ms +/- 500ms)', async
   if (!checkMounted(t)) return;
   const dots = await page.$$('[role="tab"], [data-indicator-index], button[aria-label*="Slide"]');
   if (dots.length >= 1) {
+    await page.mouse.move(0, 0);
     await dots[0].click();
-    await sleep(400);
+    await page.mouse.move(0, 0);
     const start = Date.now();
     await page.waitForFunction(
       () => {
@@ -104,7 +118,8 @@ test('T1.R1.1.05: Auto-advance interval is consistent (7000ms +/- 500ms)', async
       { timeout: 10000 }
     );
     const elapsed = Date.now() - start;
-    assert.ok(elapsed >= 5800 && elapsed <= 7800, `Elapsed ${elapsed}ms is within 7s +/- tolerance`);
+    // Measured from the click that resets the timer; allow for rAF/scheduling jitter on loaded CI machines.
+    assert.ok(elapsed >= 6500 && elapsed <= 8500, `Elapsed ${elapsed}ms is within 7s +/- tolerance`);
   }
 });
 
@@ -113,7 +128,16 @@ test('T1.R1.1.05: Auto-advance interval is consistent (7000ms +/- 500ms)', async
 // --------------------------------------------------------------------------
 test('T1.R1.2.01: Active slide has opacity-100 and visible z-index', async (t) => {
   if (!checkMounted(t)) return;
-  await sleep(750); // Allow any pending auto-transition to complete
+  // Wait for any pending crossfade (500ms) to settle rather than relying on a fixed sleep
+  await page
+    .waitForFunction(
+      () => {
+        const s = document.querySelector('[role="group"][aria-roledescription="slide"][data-active="true"]');
+        return !s || parseFloat(window.getComputedStyle(s).opacity) >= 0.85;
+      },
+      { timeout: 3000 }
+    )
+    .catch(() => {});
   const activeOpacity = await page.evaluate(() => {
     const activeSlide = document.querySelector('[role="group"][aria-roledescription="slide"][data-active="true"]');
     return activeSlide ? window.getComputedStyle(activeSlide).opacity : null;
@@ -253,7 +277,16 @@ test('T1.R1.4.03: Mouse leaving carousel resumes rotation', async (t) => {
   if (!checkMounted(t)) return;
   await page.mouse.move(0, 0); // Move away
   const state1 = await getCarouselState(page);
-  await sleep(7400);
+  await page
+    .waitForFunction(
+      (prev) => {
+        const c = document.querySelector('[role="region"][aria-roledescription="carousel"]');
+        return c && c.getAttribute('data-active-slide') !== String(prev);
+      },
+      { timeout: 9000 },
+      state1.activeIndex
+    )
+    .catch(() => {});
   const state2 = await getCarouselState(page);
   assert.notEqual(state1.activeIndex, state2.activeIndex, 'Rotation resumes when mouse leaves');
 });

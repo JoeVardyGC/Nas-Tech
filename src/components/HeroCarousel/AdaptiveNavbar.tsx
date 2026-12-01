@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import WhatsAppIcon from '@/components/icons/WhatsAppIcon';
+import { REPAIR_WHATSAPP_LINK } from '@/lib/whatsapp';
 import { AdaptiveNavbarProps, SlideIndex } from './types';
 
 export default function AdaptiveNavbar({
@@ -51,6 +52,10 @@ export default function AdaptiveNavbar({
   const scrollToSection = (id: string) => {
     setIsMobileMenuOpen(false);
     onInteractionEnd?.();
+    if (id === 'repairs') {
+      window.open(REPAIR_WHATSAPP_LINK, '_blank', 'noopener,noreferrer');
+      return;
+    }
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
@@ -71,7 +76,7 @@ export default function AdaptiveNavbar({
     { label: 'Games', target: 'installations' },
     { label: 'Controllers', target: 'storefront' },
     { label: 'Pre-Orders', target: 'hero' },
-    { label: 'Kumasi Hub', target: 'repairs' },
+    { label: 'Kumasi Hub', target: 'visit' },
   ];
 
   const [scrollY, setScrollY] = useState(0);

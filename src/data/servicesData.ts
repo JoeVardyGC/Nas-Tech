@@ -31,7 +31,7 @@ export interface InstallableGame {
   systemRequirements: GameSystemRequirements;
 }
 
-export const INSTALLABLE_GAMES: InstallableGame[] = [
+const RAW_INSTALLABLE_GAMES: InstallableGame[] = [
   // -------------------------------------------------------------
   // PS GAMES (PlayStation 5 & PS4)
   // -------------------------------------------------------------
@@ -65,7 +65,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 60,
     originalPriceGHS: 75,
     sizeGB: 84,
-    coverImage: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=600&auto=format&fit=crop&q=80',
+    coverImage: '',
     rating: 5.0,
     badge: 'Masterpiece',
     details: 'Join Kratos and Atreus on a mythic journey for answers before Ragnarök arrives. Journey through nine realms with dynamic Leviathan axe combat, Blades of Chaos, and all-new runic attacks.',
@@ -107,7 +107,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 55,
     originalPriceGHS: 75,
     sizeGB: 110,
-    coverImage: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=600&auto=format&fit=crop&q=80',
+    coverImage: '',
     rating: 4.8,
     details: 'Over 400 cars modeled to exacting detail across 90 track layouts in dynamic weather. Complete with GT Simulation Campaign, tuning shop, and ultra-realistic driving physics.',
     systemRequirements: {
@@ -127,7 +127,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 60,
     originalPriceGHS: 80,
     sizeGB: 79,
-    coverImage: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&auto=format&fit=crop&q=80',
+    coverImage: '',
     rating: 5.0,
     badge: 'Award Winner',
     details: 'Experience the emotional storytelling and unforgettable characters of Joel and Ellie. Features modernized gameplay mechanics, improved controls, and expanded accessibility options.',
@@ -173,7 +173,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 55,
     originalPriceGHS: 70,
     sizeGB: 110,
-    coverImage: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=600&auto=format&fit=crop&q=80',
+    coverImage: '',
     rating: 4.9,
     badge: 'Hot Wheels & Rally',
     details: "Lead breathtaking expeditions across the vibrant and ever-evolving open world landscapes of Mexico in hundreds of the world's greatest cars. Includes Hot Wheels and Rally Adventure DLCs.",
@@ -194,7 +194,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 50,
     originalPriceGHS: 65,
     sizeGB: 68,
-    coverImage: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&auto=format&fit=crop&q=80',
+    coverImage: '',
     rating: 4.7,
     details: 'Step inside the armor of humanity’s greatest hero, the Master Chief, and explore Zeta Halo. Features an open campaign world with Grappleshot mobility and free-to-play arena multiplayer.',
     systemRequirements: {
@@ -214,7 +214,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 60,
     originalPriceGHS: 80,
     sizeGB: 125,
-    coverImage: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80',
+    coverImage: '',
     rating: 4.6,
     details: 'Bethesda Game Studios vast space RPG spanning over 1,000 planets. Build custom starships, recruit crew members, mine alien resources, and unravel the greatest mystery of humanity.',
     systemRequirements: {
@@ -234,7 +234,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 45,
     originalPriceGHS: 60,
     sizeGB: 70,
-    coverImage: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&auto=format&fit=crop&q=80',
+    coverImage: '',
     rating: 4.8,
     details: 'With all-out war descending, Kait Diaz breaks away to uncover her connection to the enemy. Features 3-player co-op campaign, Escape mode, Versus 60FPS/120FPS, and Hivebusters expansion.',
     systemRequirements: {
@@ -254,7 +254,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 65,
     originalPriceGHS: 85,
     sizeGB: 130,
-    coverImage: 'https://images.unsplash.com/photo-1526509867162-5b0c0d1b4b33?w=600&auto=format&fit=crop&q=80',
+    coverImage: '',
     rating: 4.9,
     details: 'Test your piloting skills against real-time atmospheric simulation, live weather, and true-to-life aerodynamics in aircraft ranging from light planes to wide-body commercial jets.',
     systemRequirements: {
@@ -299,7 +299,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 55,
     originalPriceGHS: 75,
     sizeGB: 75,
-    coverImage: 'https://images.unsplash.com/photo-1526509867162-5b0c0d1b4b33?w=600&auto=format&fit=crop&q=80',
+    coverImage: '',
     rating: 4.9,
     badge: 'Patch 2.1 + DLC',
     details: 'An open-world, action-adventure RPG set in the megalopolis of Night City. Features revamped cyberware skill trees, vehicle combat, police chases, and the high-stakes spy thriller Phantom Liberty.',
@@ -341,7 +341,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 70,
     originalPriceGHS: 90,
     sizeGB: 135,
-    coverImage: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&auto=format&fit=crop&q=80',
+    coverImage: '',
     rating: 4.7,
     details: 'Captain Price and Task Force 141 face off against the ultimate threat: Vladimir Makarov. Includes Open Combat Missions, modern tactical arsenal, and optimized graphics presets for high FPS.',
     systemRequirements: {
@@ -361,7 +361,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 55,
     originalPriceGHS: 75,
     sizeGB: 120,
-    coverImage: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&auto=format&fit=crop&q=80',
+    coverImage: '',
     rating: 5.0,
     badge: 'Legendary Story',
     details: 'America, 1899. The end of the Wild West era has begun. Arthur Morgan and the Van der Linde gang must rob, steal and fight their way across the rugged heartland of America to survive.',
@@ -382,7 +382,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 65,
     originalPriceGHS: 85,
     sizeGB: 130,
-    coverImage: 'https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?w=600&auto=format&fit=crop&q=80',
+    coverImage: '',
     rating: 4.9,
     badge: 'Ray-Tracing Ready',
     details: 'Rooted in Chinese mythology and based on Journey to the West. As the Destined One, master staff techniques, transformations, spells, and battle legendary mythical adversaries.',
@@ -403,7 +403,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 45,
     originalPriceGHS: 60,
     sizeGB: 60,
-    coverImage: 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600&auto=format&fit=crop&q=80',
+    coverImage: '',
     rating: 5.0,
     details: 'Includes Hearts of Stone and Blood and Wine expansions, integrated Netflix series DLC, 4K textures, photorealistic ray tracing, and quality of life combat upgrades.',
     systemRequirements: {
@@ -427,7 +427,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 30,
     originalPriceGHS: 45,
     sizeGB: 18,
-    coverImage: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&auto=format&fit=crop&q=80',
+    coverImage: '',
     rating: 4.8,
     badge: 'High-Res Assets',
     details: 'Pre-loaded with all high-definition operator textures, weapon skins, Battle Royale map cache, and Zombies mode data. Avoids 15GB+ in-app downloads over cellular data.',
@@ -448,7 +448,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 30,
     originalPriceGHS: 45,
     sizeGB: 8,
-    coverImage: '/assets/hero/fc25_cover.jpg',
+    coverImage: '',
     rating: 4.7,
     badge: 'Complete Patch',
     details: 'Console-level tactile football on mobile with Unreal Engine touch controls. Pre-loaded with latest team rosters, authentic stadium audio, and 60FPS high graphic unlock.',
@@ -469,7 +469,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 35,
     originalPriceGHS: 50,
     sizeGB: 32,
-    coverImage: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80',
+    coverImage: '',
     rating: 4.9,
     badge: 'Zero Mobile Data',
     details: 'Massive open-world action RPG across Teyvat. Pre-installed with all seven regions (Fontaine, Natlan, Sumeru), voice-over audio packs, and shader caches to bypass 30GB cellular downloads.',
@@ -490,7 +490,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 30,
     originalPriceGHS: 45,
     sizeGB: 12,
-    coverImage: '/assets/hero/gtav_cover.jpg',
+    coverImage: '',
     rating: 4.8,
     details: 'The iconic classic rebuilt for mobile with high-resolution lighting, enhanced character models, refined classic weapon wheel, and gyro aiming support.',
     systemRequirements: {
@@ -510,7 +510,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 30,
     originalPriceGHS: 45,
     sizeGB: 15,
-    coverImage: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&auto=format&fit=crop&q=80',
+    coverImage: '',
     rating: 4.7,
     details: 'Battle Royale 100-player tactical combat. Pre-installed with Erangel, Miramar, Sanhok HD resource packs, weapon sound enhancements, and 90FPS smooth profile.',
     systemRequirements: {
@@ -534,7 +534,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 35,
     originalPriceGHS: 50,
     sizeGB: 42,
-    coverImage: 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600&auto=format&fit=crop&q=80',
+    coverImage: '',
     rating: 5.0,
     badge: 'Classic Masterpiece',
     details: 'Kratos climbs Mount Olympus to unleash pure Spartan carnage upon Zeus and the Olympian gods. 1080p 60FPS visceral hack-and-slash action with all original DLC costumes.',
@@ -555,7 +555,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 25,
     originalPriceGHS: 40,
     sizeGB: 4.5,
-    coverImage: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&auto=format&fit=crop&q=80',
+    coverImage: '',
     rating: 5.0,
     badge: 'Retro Legend',
     details: 'Follow CJ through Los Santos, San Fierro, and Las Venturas in 1992. Uncensored classic soundtrack with West Coast hip-hop, turf wars, gym training, and driving schools.',
@@ -576,7 +576,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 25,
     originalPriceGHS: 40,
     sizeGB: 3.5,
-    coverImage: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=600&auto=format&fit=crop&q=80',
+    coverImage: '',
     rating: 5.0,
     badge: 'Blacklist #1',
     details: 'The undisputed king of street racing. Outrun Rockport Police Department in heat level 5 pursuits, climb the 15 Blacklist rivals, and win back your custom BMW M3 GTR.',
@@ -597,7 +597,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 35,
     originalPriceGHS: 50,
     sizeGB: 10,
-    coverImage: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&auto=format&fit=crop&q=80',
+    coverImage: '',
     rating: 4.9,
     details: "John Marston's iconic frontier western saga across New Austin and Nuevo Paraíso. Includes the full zombie horror expansion Undead Nightmare with mythic horses.",
     systemRequirements: {
@@ -617,7 +617,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 30,
     originalPriceGHS: 45,
     sizeGB: 12,
-    coverImage: '/assets/hero/fc25_cover.jpg',
+    coverImage: '',
     rating: 5.0,
     badge: 'Fan Favorite',
     details: 'The most beloved Pro Evolution Soccer engine of all time, completely modernized with the latest 2024/2025 squads, modern kits, HD boot packs, and UEFA Champions League scoreboards.',
@@ -638,7 +638,7 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
     installPriceGHS: 30,
     originalPriceGHS: 45,
     sizeGB: 15,
-    coverImage: 'https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?w=600&auto=format&fit=crop&q=80',
+    coverImage: '',
     rating: 4.8,
     details: 'The definitive 2.5D tournament fighter that rebooted the franchise. Includes all DLC warriors: Skarlet, Kenshi, Rain, and the nightmare icon Freddy Krueger with X-Ray moves.',
     systemRequirements: {
@@ -652,6 +652,78 @@ export const INSTALLABLE_GAMES: InstallableGame[] = [
 ];
 
 /** Helper function to convert an InstallableGame into a cart Product */
+// -------------------------------------------------------------
+// Generated title covers
+// Games without real cover art get a clean, branded SVG cover
+// (platform colours + game title) instead of an unrelated stock photo.
+// To use real art, set `coverImage` to a file in /public, e.g.
+// '/assets/games/game-god-of-war-ragnarok.jpg'.
+// -------------------------------------------------------------
+const COVER_PALETTES: Record<GamePlatformCategory, [string, string, string]> = {
+  'PS Games': ['#0b1f4d', '#0070d1', 'PLAYSTATION'],
+  'Xbox Games': ['#06260f', '#107c10', 'XBOX'],
+  'PC Games': ['#1e1033', '#7c3aed', 'PC / LAPTOP'],
+  'Mobile Phone Games': ['#2a0a1f', '#db2777', 'MOBILE'],
+  'Console Classics': ['#2b1605', '#d97706', 'CLASSIC'],
+};
+
+function escapeXml(s: string): string {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+}
+
+function wrapTitle(title: string, maxChars: number, maxLines: number): string[] {
+  // Drop parenthetical edition notes so the main name gets the space.
+  const main = title.replace(/\s*\(.*?\)\s*/g, ' ').trim();
+  const words = main.split(/\s+/);
+  const lines: string[] = [];
+  let current = '';
+  for (const word of words) {
+    const next = current ? `${current} ${word}` : word;
+    if (next.length > maxChars && current) {
+      lines.push(current);
+      current = word;
+    } else {
+      current = next;
+    }
+  }
+  if (current) lines.push(current);
+  if (lines.length > maxLines) {
+    const kept = lines.slice(0, maxLines);
+    kept[maxLines - 1] = kept[maxLines - 1].replace(/\s*\S*$/, '') + '…';
+    return kept;
+  }
+  return lines;
+}
+
+export function generatedGameCover(game: Pick<InstallableGame, 'title' | 'platformCategory'>): string {
+  const [bg, accent, label] = COVER_PALETTES[game.platformCategory];
+  const lines = wrapTitle(game.title, 16, 3);
+  const fontSize = lines.length >= 3 ? 50 : 58;
+  const lineHeight = fontSize * 1.12;
+  const startY = 250 - ((lines.length - 1) * lineHeight) / 2 + fontSize * 0.35;
+  const text = lines
+    .map((l, i) => `<tspan x="60" y="${(startY + i * lineHeight).toFixed(0)}">${escapeXml(l)}</tspan>`)
+    .join('');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bg}"/><stop offset="1" stop-color="${accent}"/></linearGradient>
+<pattern id="p" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#fff" fill-opacity="0.07"/></pattern>
+</defs>
+<rect width="800" height="500" fill="url(#g)"/>
+<rect width="800" height="500" fill="url(#p)"/>
+<circle cx="690" cy="90" r="190" fill="#fff" fill-opacity="0.06"/>
+<circle cx="740" cy="430" r="120" fill="#fff" fill-opacity="0.05"/>
+<text x="60" y="${(startY - lineHeight * 0.95).toFixed(0)}" font-family="Montserrat, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="5" fill="#fff" fill-opacity="0.75">${label}</text>
+<text font-family="Montserrat, Arial, sans-serif" font-size="${fontSize}" font-weight="900" fill="#fff">${text}</text>
+</svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+
+export const INSTALLABLE_GAMES: InstallableGame[] = RAW_INSTALLABLE_GAMES.map((game) => ({
+  ...game,
+  coverImage: game.coverImage || generatedGameCover(game),
+}));
+
 export function gameToProduct(game: InstallableGame): Product {
   return {
     id: `game-install-${game.id}`,

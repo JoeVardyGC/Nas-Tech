@@ -58,10 +58,19 @@ export default function ProductCard({ product, onOpenDetails }: ProductCardProps
   return (
     <div
       onClick={handleCardClick}
-      className="product-card group relative flex flex-col rounded-2xl bg-white border border-slate-200/90 hover:border-slate-300 hover:shadow-lg transition-all duration-300 overflow-hidden cursor-pointer min-w-0 w-full"
+      onKeyDown={(e) => {
+        if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          router.push(`/product/${product.id}`);
+        }
+      }}
+      role="link"
+      tabIndex={0}
+      aria-label={`${product.name}, ${formatGHS(product.priceGHS)}`}
+      className="product-card group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 relative flex flex-col rounded-2xl bg-white border border-slate-200/90 hover:border-slate-300 hover:shadow-lg transition-all duration-300 overflow-hidden cursor-pointer min-w-0 w-full"
     >
       {/* Product Image Area */}
-      <div className="relative w-full aspect-[4/3] bg-slate-50 overflow-hidden">
+      <div className="relative w-full aspect-square sm:aspect-[4/3] bg-slate-50 overflow-hidden">
         <img
           src={product.image}
           alt={product.name}
@@ -70,34 +79,34 @@ export default function ProductCard({ product, onOpenDetails }: ProductCardProps
         />
 
         {/* Top Badges */}
-        <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
+        <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex flex-col gap-1.5 z-10">
           {product.badge && (
-            <span className="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-900 text-white shadow-xs">
+            <span className="px-1.5 sm:px-2.5 py-0.5 rounded-md text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-slate-900 text-white shadow-xs">
               {product.badge}
             </span>
           )}
         </div>
 
         {/* Condition Tag */}
-        <div className="absolute top-3 right-3 z-10">
-          <span className="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/90 backdrop-blur-md border border-slate-200 text-slate-800 shadow-2xs">
+        <div className="absolute bottom-2 right-2 sm:bottom-auto sm:top-3 sm:right-3 z-10">
+          <span className="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-lg text-[9px] sm:text-[10px] font-semibold bg-white/90 backdrop-blur-md border border-slate-200 text-slate-800 shadow-2xs">
             {product.condition}
           </span>
         </div>
       </div>
 
       {/* Product Details Section */}
-      <div className="flex flex-col flex-1 p-5 space-y-3">
+      <div className="flex flex-col flex-1 p-3 sm:p-5 space-y-2 sm:space-y-3">
         {/* Rating and In-Shop Availability */}
-        <div className="flex items-center justify-between text-xs">
+        <div className="flex items-center justify-between gap-1 text-[11px] sm:text-xs">
           <div className="flex items-center space-x-1 text-amber-500">
             <Star className="w-3.5 h-3.5 fill-current" />
             <span className="font-bold text-slate-900">{product.rating}</span>
-            <span className="text-slate-400">({product.reviewsCount})</span>
+            <span className="hidden sm:inline text-slate-400">({product.reviewsCount})</span>
           </div>
 
           <span
-            className={`text-[11px] font-medium flex items-center space-x-1 ${
+            className={`text-[10px] sm:text-[11px] font-medium flex items-center space-x-1 whitespace-nowrap ${
               product.inStock ? 'text-emerald-700' : 'text-rose-600'
             }`}
           >
@@ -111,12 +120,12 @@ export default function ProductCard({ product, onOpenDetails }: ProductCardProps
         </div>
 
         {/* Product Title */}
-        <h3 className="font-bold text-sm text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
+        <h3 className="font-bold text-[13px] sm:text-sm text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
           {product.name}
         </h3>
 
         {/* Technical Specification Chips */}
-        <div className="flex flex-wrap gap-1.5 pt-0.5">
+        <div className="hidden sm:flex flex-wrap gap-1.5 pt-0.5">
           {product.specs.storage && (
             <span className="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200/80 text-[10px] font-semibold text-slate-600">
               {product.specs.storage}
@@ -140,9 +149,9 @@ export default function ProductCard({ product, onOpenDetails }: ProductCardProps
         </div>
 
         {/* Price & Action Row */}
-        <div className="pt-3 mt-auto border-t border-slate-100 flex items-center justify-between">
+        <div className="pt-2 sm:pt-3 mt-auto border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
           <div>
-            <div className="text-lg font-extrabold tracking-tight text-slate-900">
+            <div className="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">
               {formatGHS(product.priceGHS)}
             </div>
             {product.originalPriceGHS && (
@@ -152,12 +161,13 @@ export default function ProductCard({ product, onOpenDetails }: ProductCardProps
             )}
           </div>
 
-          <div className="flex items-center space-x-1.5">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={handleAddToCart}
               title="Add to cart"
-              className="flex items-center space-x-1.5 px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition-all active:scale-95"
+              aria-label={`Add ${product.name} to cart`}
+              className="flex-1 sm:flex-none flex items-center justify-center space-x-1.5 px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition-all active:scale-95"
             >
               <ShoppingBag className="w-3.5 h-3.5" />
               <span>Add</span>
@@ -165,7 +175,8 @@ export default function ProductCard({ product, onOpenDetails }: ProductCardProps
             <button
               type="button"
               onClick={handleWhatsAppInquiry}
-              title="Quick WhatsApp inquiry"
+              title="Ask about this on WhatsApp"
+              aria-label={`Ask about ${product.name} on WhatsApp`}
               className="p-2.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 transition-all active:scale-95 shadow-xs"
             >
               <WhatsAppIcon colored className="w-3.5 h-3.5" />

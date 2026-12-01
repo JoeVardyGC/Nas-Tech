@@ -1,0 +1,1036 @@
+{
+  "products": [
+    {
+      "id": "prod-xbox-series-x",
+      "name": "Xbox Series X 1TB Console (Black Edition)",
+      "category": "consoles",
+      "brand": "Xbox",
+      "condition": "Brand New",
+      "priceGHS": 7800,
+      "originalPriceGHS": 8400,
+      "rating": 4.9,
+      "reviewsCount": 38,
+      "stockCount": 5,
+      "inStock": true,
+      "badge": "Best Seller",
+      "swapEligible": true,
+      "image": "/assets/hero/xbox_series_x_hero.jpg",
+      "gallery": [
+        "/assets/hero/xbox_series_x_hero.jpg",
+        "/assets/hero/xbox_series_x_transparent.png"
+      ],
+      "specs": {
+        "storage": "1TB Custom NVMe SSD",
+        "ram": "16GB GDDR6",
+        "processor": "8X Cores @ 3.8 GHz Custom Zen 2 CPU",
+        "gpu": "12 TFLOPS 52 CUs @ 1.825 GHz Custom RDNA 2"
+      },
+      "description": "Experience 12 teraflops of raw graphic processing power, DirectX ray tracing, a custom SSD, and true 4K gaming."
+    },
+    {
+      "id": "prod-xbox-series-s",
+      "name": "Xbox Series S 512GB Digital Console (Robot White)",
+      "category": "consoles",
+      "brand": "Xbox",
+      "condition": "Brand New",
+      "priceGHS": 4200,
+      "originalPriceGHS": 4500,
+      "rating": 4.8,
+      "reviewsCount": 42,
+      "inStock": true,
+      "stockCount": 8,
+      "badge": "Special Deal",
+      "swapEligible": true,
+      "image": "/assets/hero/carousel/console_xboxone_isolated.png",
+      "gallery": [
+        "/assets/hero/carousel/console_xboxone_isolated.png"
+      ],
+      "specs": {
+        "storage": "512GB Custom NVMe SSD",
+        "gpu": "4 TFLOPS Custom RDNA 2",
+        "processor": "8X Cores @ 3.6 GHz Custom Zen 2 CPU",
+        "ram": "10GB GDDR6"
+      },
+      "description": "Next-gen performance in the smallest Xbox ever. All digital, high speed loading with Quick Resume."
+    },
+    {
+      "id": "prod-ps5-slim-disc",
+      "name": "Sony PlayStation 5 Slim 1TB Disc Edition",
+      "category": "consoles",
+      "brand": "PlayStation",
+      "condition": "Brand New",
+      "priceGHS": 8600,
+      "originalPriceGHS": 9200,
+      "rating": 5,
+      "reviewsCount": 65,
+      "inStock": true,
+      "stockCount": 4,
+      "badge": "Popular",
+      "swapEligible": true,
+      "image": "/assets/hero/ps5_pro_hero.jpg",
+      "gallery": [
+        "/assets/hero/ps5_pro_hero.jpg",
+        "/assets/hero/carousel/ps5_consoles_pedestal.png"
+      ],
+      "specs": {
+        "storage": "1TB High-Speed Custom SSD",
+        "ram": "16GB GDDR6",
+        "edition": "Ultra HD Blu-ray Disc Edition"
+      },
+      "description": "PlayStation 5 Slim with detachable Blu-ray drive, ultra-high speed SSD, and haptic feedback DualSense controller."
+    },
+    {
+      "id": "prod-xbox-one-x-used",
+      "name": "Xbox One X 1TB 4K Gaming Console (Pre-Owned)",
+      "category": "consoles",
+      "brand": "Xbox",
+      "condition": "Pre-Owned (Refurbished)",
+      "priceGHS": 2800,
+      "originalPriceGHS": 3200,
+      "rating": 4.7,
+      "reviewsCount": 19,
+      "inStock": true,
+      "stockCount": 3,
+      "badge": "Great Value",
+      "swapEligible": true,
+      "image": "/assets/hero/carousel/console_xboxone_isolated.png",
+      "gallery": [
+        "/assets/hero/carousel/console_xboxone_isolated.png"
+      ],
+      "specs": {
+        "storage": "1TB HDD (Optional SSD Upgrade available)",
+        "gpu": "6 Teraflops GPU",
+        "edition": "4K Ultra HD Gaming"
+      },
+      "description": "Fully serviced, repasted with premium thermal compound, tested, and comes with 1 genuine wireless controller."
+    },
+    {
+      "id": "prod-asus-tuf-gaming",
+      "name": "ASUS TUF Gaming A15 (RTX 4060, Ryzen 7 7735HS)",
+      "category": "laptops",
+      "brand": "ASUS",
+      "condition": "Brand New",
+      "priceGHS": 17500,
+      "originalPriceGHS": 19000,
+      "rating": 4.9,
+      "reviewsCount": 14,
+      "inStock": true,
+      "stockCount": 2,
+      "badge": "Top Pick",
+      "swapEligible": true,
+      "image": "/assets/hero/rog_laptop_hero.jpg",
+      "gallery": [
+        "/assets/hero/rog_laptop_hero.jpg"
+      ],
+      "specs": {
+        "processor": "AMD Ryzen 7 7735HS 8-Core",
+        "gpu": "NVIDIA GeForce RTX 4060 8GB GDDR6 (140W)",
+        "ram": "16GB DDR5 4800MHz",
+        "storage": "1TB PCIe 4.0 NVMe SSD",
+        "display": "15.6\" FHD 144Hz IPS 100% sRGB"
+      },
+      "description": "High performance gaming and content creation beast with military-grade durability and dual Arc Flow fans."
+    },
+    {
+      "id": "prod-hp-victus-15",
+      "name": "HP Victus 15 Gaming Laptop (RTX 3050, Core i5-13420H)",
+      "category": "laptops",
+      "brand": "HP",
+      "condition": "Foreign Used",
+      "priceGHS": 9800,
+      "originalPriceGHS": 10500,
+      "rating": 4.8,
+      "reviewsCount": 21,
+      "inStock": true,
+      "stockCount": 3,
+      "badge": "Best Budget",
+      "swapEligible": true,
+      "image": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=800&auto=format&fit=crop&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=800&auto=format&fit=crop&q=80"
+      ],
+      "specs": {
+        "processor": "Intel Core i5-13420H 8-Core (Up to 4.6GHz)",
+        "gpu": "NVIDIA GeForce RTX 3050 6GB GDDR6",
+        "ram": "16GB DDR4 3200MHz",
+        "storage": "512GB NVMe M.2 SSD",
+        "display": "15.6\" Full HD 144Hz Micro-edge"
+      },
+      "description": "Clean UK-used condition. Fully inspected, clean battery health (96%), tested with AAA games and thermal benchmarking."
+    },
+    {
+      "id": "prod-dell-latitude-pro",
+      "name": "Dell Latitude 5420 Workstation & Coding Laptop",
+      "category": "laptops",
+      "brand": "Dell",
+      "condition": "Foreign Used",
+      "priceGHS": 4900,
+      "originalPriceGHS": 5400,
+      "rating": 4.7,
+      "reviewsCount": 33,
+      "inStock": true,
+      "stockCount": 6,
+      "badge": "Productivity",
+      "swapEligible": true,
+      "image": "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=800&auto=format&fit=crop&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=800&auto=format&fit=crop&q=80"
+      ],
+      "specs": {
+        "processor": "Intel Core i7-1185G7 vPro (Up to 4.8GHz)",
+        "ram": "16GB DDR4 (Expandable to 64GB)",
+        "storage": "512GB PCIe NVMe SSD",
+        "display": "14.0\" FHD Anti-Glare Backlit"
+      },
+      "description": "Ultra-durable business and student workhorse. Super fast boot, backlit keyboard, fingerprint sensor, and 6+ hours battery life."
+    },
+    {
+      "id": "prod-disc-gta-v",
+      "name": "Grand Theft Auto V: Premium Edition (PS5 / Xbox Disc)",
+      "category": "discs",
+      "brand": "PlayStation",
+      "condition": "Brand New",
+      "priceGHS": 350,
+      "originalPriceGHS": 420,
+      "rating": 5,
+      "reviewsCount": 110,
+      "inStock": true,
+      "stockCount": 15,
+      "badge": "Must Have",
+      "swapEligible": true,
+      "image": "/assets/hero/gtav_cover.jpg",
+      "gallery": [
+        "/assets/hero/gtav_cover.jpg"
+      ],
+      "specs": {
+        "compatibility": "PS5 / PS4 / Xbox One / Series X",
+        "edition": "Premium Edition with Criminal Enterprise Starter Pack"
+      },
+      "description": "Factory sealed genuine game disc. Available in stock at our Kumasi showroom."
+    },
+    {
+      "id": "prod-disc-fc-25",
+      "name": "EA Sports FC 25 (PlayStation 5 Physical Disc)",
+      "category": "discs",
+      "brand": "PlayStation",
+      "condition": "Brand New",
+      "priceGHS": 750,
+      "originalPriceGHS": 850,
+      "rating": 4.8,
+      "reviewsCount": 54,
+      "inStock": true,
+      "stockCount": 10,
+      "badge": "New Release",
+      "swapEligible": true,
+      "image": "/assets/hero/fc25_cover.jpg",
+      "gallery": [
+        "/assets/hero/fc25_cover.jpg"
+      ],
+      "specs": {
+        "compatibility": "PS5 Disc Edition",
+        "edition": "Standard Physical Disc"
+      },
+      "description": "HyperMotionV technology with updated 2024/2025 squads, Ultimate Team, and Career Mode."
+    },
+    {
+      "id": "prod-disc-spiderman-2",
+      "name": "Marvel's Spider-Man 2 (PlayStation 5 Disc, Mint Used)",
+      "category": "discs",
+      "brand": "PlayStation",
+      "condition": "Pre-Owned (Refurbished)",
+      "priceGHS": 480,
+      "originalPriceGHS": 650,
+      "rating": 4.9,
+      "reviewsCount": 28,
+      "inStock": true,
+      "stockCount": 4,
+      "badge": "Popular",
+      "swapEligible": true,
+      "image": "/assets/hero/spiderman_card_art.jpg",
+      "gallery": [
+        "/assets/hero/spiderman_card_art.jpg"
+      ],
+      "specs": {
+        "compatibility": "PS5 Only",
+        "edition": "Complete in original box, scratch-free disc"
+      },
+      "description": "Tested and buffed 100% scratch-free disc. Inspected and verified in our Kumasi workshop."
+    },
+    {
+      "id": "prod-dualsense-custom",
+      "name": "DualSense™ Wireless Controller (Midnight Black / Ice Cyan)",
+      "category": "parts_accessories",
+      "brand": "PlayStation",
+      "condition": "Brand New",
+      "priceGHS": 950,
+      "originalPriceGHS": 1100,
+      "rating": 4.9,
+      "reviewsCount": 48,
+      "inStock": true,
+      "stockCount": 7,
+      "badge": "Featured",
+      "swapEligible": true,
+      "image": "/assets/hero/dualsense_hero_perfect.jpg",
+      "gallery": [
+        "/assets/hero/dualsense_hero_perfect.jpg",
+        "/assets/hero/carousel/collector_genshin_cyan.jpg"
+      ],
+      "specs": {
+        "compatibility": "PS5, PC, Mobile via Bluetooth",
+        "edition": "Haptic Feedback & Adaptive Triggers"
+      },
+      "description": "Original Sony controller with dynamic haptic feedback, built-in microphone, and USB-C fast charging."
+    },
+    {
+      "id": "prod-xbox-wireless-controller",
+      "name": "Xbox Wireless Controller (Robot White / Carbon Black)",
+      "category": "parts_accessories",
+      "brand": "Xbox",
+      "condition": "Brand New",
+      "priceGHS": 850,
+      "originalPriceGHS": 980,
+      "rating": 4.9,
+      "reviewsCount": 39,
+      "inStock": true,
+      "stockCount": 12,
+      "badge": "Popular",
+      "swapEligible": true,
+      "image": "/assets/hero/carousel/console_xboxone_isolated.png",
+      "gallery": [
+        "/assets/hero/carousel/console_xboxone_isolated.png"
+      ],
+      "specs": {
+        "compatibility": "Xbox Series X|S, Xbox One, Windows PC, Android, iOS"
+      },
+      "description": "Sculpted surfaces, hybrid D-pad, textured grip, and dedicated Share button."
+    },
+    {
+      "id": "prod-hdmi-port-part",
+      "name": "OEM PlayStation 5 & Xbox Series X Replacement HDMI Port",
+      "category": "parts_accessories",
+      "brand": "Nas Tech Repair",
+      "condition": "Brand New",
+      "priceGHS": 180,
+      "originalPriceGHS": 220,
+      "rating": 4.8,
+      "reviewsCount": 15,
+      "inStock": true,
+      "stockCount": 18,
+      "badge": "Repair Part",
+      "swapEligible": false,
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&auto=format&fit=crop&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&auto=format&fit=crop&q=80"
+      ],
+      "specs": {
+        "compatibility": "PS5 Original & Slim / Xbox Series X Motherboards",
+        "edition": "High-Temperature Solid Solder Pin OEM"
+      },
+      "description": "Gold-plated replacement HDMI 2.1 port connector for damaged console displays. Sold standalone or with in-shop micro-soldering service."
+    },
+    {
+      "id": "prod-nvme-ssd-1tb",
+      "name": "Kingston NV2 1TB PCIe 4.0 NVMe SSD (For Laptops & PS5)",
+      "category": "parts_accessories",
+      "brand": "Kingston",
+      "condition": "Brand New",
+      "priceGHS": 850,
+      "originalPriceGHS": 950,
+      "rating": 4.9,
+      "reviewsCount": 22,
+      "inStock": true,
+      "stockCount": 9,
+      "badge": "Upgrade Part",
+      "swapEligible": false,
+      "image": "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=800&auto=format&fit=crop&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=800&auto=format&fit=crop&q=80"
+      ],
+      "specs": {
+        "storage": "1TB Gen 4x4 NVMe M.2 2280",
+        "compatibility": "PS5 M.2 Expansion Slot, Gaming Laptops, Desktop PCs"
+      },
+      "description": "Read speeds up to 3500MB/s. Includes free in-shop installation and heatsink mounting when purchased."
+    }
+  ],
+  "games": [
+    {
+      "id": "game-spiderman-2",
+      "title": "Marvel's Spider-Man 2",
+      "platformCategory": "PS Games",
+      "platforms": [
+        "PS5"
+      ],
+      "category": "Action",
+      "installPriceGHS": 60,
+      "originalPriceGHS": 80,
+      "sizeGB": 86,
+      "coverImage": "/assets/hero/spiderman_card_art.jpg",
+      "rating": 4.9,
+      "badge": "Top PS5 Pick",
+      "details": "Play as Peter Parker and Miles Morales swinging through an expanded Marvel's New York. Features fast-switching between heroes, Symbiote abilities, Kraven the Hunter, and Venom boss encounters.",
+      "systemRequirements": {
+        "os": "PS5 System Software 8.0+",
+        "storage": "86 GB Ultra-Fast Internal SSD",
+        "ram": "16 GB GDDR6 Unified Memory",
+        "gpuOrProcessor": "Custom AMD RDNA 2 GPU (10.3 TFLOPS) / Zen 2 8-Core CPU",
+        "additionalNotes": "DualSense Wireless Controller with Haptic Feedback & Adaptive Triggers recommended"
+      }
+    },
+    {
+      "id": "game-god-of-war-ragnarok",
+      "title": "God of War: Ragnarök",
+      "platformCategory": "PS Games",
+      "platforms": [
+        "PS5",
+        "PS4"
+      ],
+      "category": "RPG / Adventure",
+      "installPriceGHS": 60,
+      "originalPriceGHS": 75,
+      "sizeGB": 84,
+      "coverImage": "",
+      "rating": 5,
+      "badge": "Masterpiece",
+      "details": "Join Kratos and Atreus on a mythic journey for answers before Ragnarök arrives. Journey through nine realms with dynamic Leviathan axe combat, Blades of Chaos, and all-new runic attacks.",
+      "systemRequirements": {
+        "os": "PS5 / PS4 System Firmware 9.0+",
+        "storage": "84 GB Free Storage (SSD or Internal HDD)",
+        "ram": "8 GB (PS4) / 16 GB (PS5) System Memory",
+        "gpuOrProcessor": "PlayStation 4 / PlayStation 5 APU",
+        "additionalNotes": "Full DualSense haptics and DualShock 4 vibration supported"
+      }
+    },
+    {
+      "id": "game-ghost-of-tsushima",
+      "title": "Ghost of Tsushima: Director's Cut",
+      "platformCategory": "PS Games",
+      "platforms": [
+        "PS5",
+        "PS4"
+      ],
+      "category": "Action",
+      "installPriceGHS": 55,
+      "originalPriceGHS": 70,
+      "sizeGB": 60,
+      "coverImage": "/assets/hero/ghost_tsushima_card_art.jpg",
+      "rating": 4.9,
+      "badge": "Director Edition",
+      "details": "Forge a new path as Jin Sakai and wage an unconventional war for Tsushima's freedom. Includes the complete Iki Island expansion and Legends online co-op mode.",
+      "systemRequirements": {
+        "os": "PlayStation 4 / PlayStation 5 System OS",
+        "storage": "60 GB Free Storage Space",
+        "ram": "8 GB / 16 GB Console Memory",
+        "gpuOrProcessor": "PS4 Pro Enhanced / PS5 Dynamic 4K 60FPS",
+        "additionalNotes": "Full Japanese lip-sync and 3D Audio enabled"
+      }
+    },
+    {
+      "id": "game-gran-turismo-7",
+      "title": "Gran Turismo 7 (Real Driving Simulator)",
+      "platformCategory": "PS Games",
+      "platforms": [
+        "PS5",
+        "PS4"
+      ],
+      "category": "Racing",
+      "installPriceGHS": 55,
+      "originalPriceGHS": 75,
+      "sizeGB": 110,
+      "coverImage": "",
+      "rating": 4.8,
+      "details": "Over 400 cars modeled to exacting detail across 90 track layouts in dynamic weather. Complete with GT Simulation Campaign, tuning shop, and ultra-realistic driving physics.",
+      "systemRequirements": {
+        "os": "PS5 OS / PS4 System Software 9.50+",
+        "storage": "110 GB Free SSD / HDD Space",
+        "ram": "16 GB High-Bandwidth Memory",
+        "gpuOrProcessor": "PS5 Ray-Tracing Mode / 60FPS Fidelity",
+        "additionalNotes": "Compatible with DualSense adaptive triggers and Logitech racing steering wheels"
+      }
+    },
+    {
+      "id": "game-last-of-us-remastered",
+      "title": "The Last of Us Part I & Part II Remastered",
+      "platformCategory": "PS Games",
+      "platforms": [
+        "PS5"
+      ],
+      "category": "Action",
+      "installPriceGHS": 60,
+      "originalPriceGHS": 80,
+      "sizeGB": 79,
+      "coverImage": "",
+      "rating": 5,
+      "badge": "Award Winner",
+      "details": "Experience the emotional storytelling and unforgettable characters of Joel and Ellie. Features modernized gameplay mechanics, improved controls, and expanded accessibility options.",
+      "systemRequirements": {
+        "os": "PS5 OS 7.0+",
+        "storage": "79 GB Internal SSD Storage",
+        "ram": "16 GB Unified System Memory",
+        "gpuOrProcessor": "Custom AMD RDNA 2 with Tempest 3D Audio",
+        "additionalNotes": "Target 60FPS in Performance Mode or Native 4K in Fidelity Mode"
+      }
+    },
+    {
+      "id": "game-fc25-ps",
+      "title": "EA Sports FC 25 (PS Edition)",
+      "platformCategory": "PS Games",
+      "platforms": [
+        "PS5",
+        "PS4"
+      ],
+      "category": "Sports",
+      "installPriceGHS": 60,
+      "originalPriceGHS": 75,
+      "sizeGB": 52,
+      "coverImage": "/assets/hero/fc25_cover.jpg",
+      "rating": 4.8,
+      "badge": "Latest Squads",
+      "details": "Featuring HyperMotionV and FC IQ tactical foundations. Includes latest 2024/2025 summer transfer updates, UEFA Champions League, Rush 5v5 mode, and updated Black Stars kit options.",
+      "systemRequirements": {
+        "os": "PS5 / PS4 Latest System Firmware",
+        "storage": "52 GB Free Drive Space",
+        "ram": "8 GB - 16 GB Console RAM",
+        "gpuOrProcessor": "PlayStation Native Hardware",
+        "additionalNotes": "Supports 1 to 4 local players on couch play"
+      }
+    },
+    {
+      "id": "game-forza-horizon-5",
+      "title": "Forza Horizon 5: Premium Edition",
+      "platformCategory": "Xbox Games",
+      "platforms": [
+        "Xbox Series X|S",
+        "Xbox One"
+      ],
+      "category": "Racing",
+      "installPriceGHS": 55,
+      "originalPriceGHS": 70,
+      "sizeGB": 110,
+      "coverImage": "",
+      "rating": 4.9,
+      "badge": "Hot Wheels & Rally",
+      "details": "Lead breathtaking expeditions across the vibrant and ever-evolving open world landscapes of Mexico in hundreds of the world's greatest cars. Includes Hot Wheels and Rally Adventure DLCs.",
+      "systemRequirements": {
+        "os": "Xbox OS (Series X|S or Xbox One)",
+        "storage": "110 GB High-Speed Storage",
+        "ram": "10 GB (Series S) / 16 GB (Series X)",
+        "gpuOrProcessor": "Optimized for Xbox Series X|S (4K 60FPS)",
+        "additionalNotes": "Xbox Wireless Controller supported with impulse trigger haptics"
+      }
+    },
+    {
+      "id": "game-halo-infinite",
+      "title": "Halo Infinite (Campaign + Multiplayer)",
+      "platformCategory": "Xbox Games",
+      "platforms": [
+        "Xbox Series X|S",
+        "Xbox One"
+      ],
+      "category": "Shooter",
+      "installPriceGHS": 50,
+      "originalPriceGHS": 65,
+      "sizeGB": 68,
+      "coverImage": "",
+      "rating": 4.7,
+      "details": "Step inside the armor of humanity’s greatest hero, the Master Chief, and explore Zeta Halo. Features an open campaign world with Grappleshot mobility and free-to-play arena multiplayer.",
+      "systemRequirements": {
+        "os": "Xbox Series X|S or Xbox One Family",
+        "storage": "68 GB Free Space",
+        "ram": "12 GB Unified Xbox Architecture",
+        "gpuOrProcessor": "Xbox Velocity Architecture / 120Hz Target",
+        "additionalNotes": "HDR10 and Dolby Vision Gaming ready"
+      }
+    },
+    {
+      "id": "game-starfield",
+      "title": "Starfield (Shattered Space Edition)",
+      "platformCategory": "Xbox Games",
+      "platforms": [
+        "Xbox Series X|S"
+      ],
+      "category": "RPG / Adventure",
+      "installPriceGHS": 60,
+      "originalPriceGHS": 80,
+      "sizeGB": 125,
+      "coverImage": "",
+      "rating": 4.6,
+      "details": "Bethesda Game Studios vast space RPG spanning over 1,000 planets. Build custom starships, recruit crew members, mine alien resources, and unravel the greatest mystery of humanity.",
+      "systemRequirements": {
+        "os": "Xbox Series X|S Operating System",
+        "storage": "125 GB Fast Internal NVMe SSD",
+        "ram": "16 GB High-Speed GDDR6",
+        "gpuOrProcessor": "Custom AMD Zen 2 CPU & RDNA 2 GPU",
+        "additionalNotes": "Requires internal SSD or official Seagate Storage Expansion Card"
+      }
+    },
+    {
+      "id": "game-gears-5",
+      "title": "Gears 5: Game of the Year Edition",
+      "platformCategory": "Xbox Games",
+      "platforms": [
+        "Xbox Series X|S",
+        "Xbox One"
+      ],
+      "category": "Shooter",
+      "installPriceGHS": 45,
+      "originalPriceGHS": 60,
+      "sizeGB": 70,
+      "coverImage": "",
+      "rating": 4.8,
+      "details": "With all-out war descending, Kait Diaz breaks away to uncover her connection to the enemy. Features 3-player co-op campaign, Escape mode, Versus 60FPS/120FPS, and Hivebusters expansion.",
+      "systemRequirements": {
+        "os": "Xbox Series X|S / Xbox One",
+        "storage": "70 GB Free Storage Space",
+        "ram": "8 GB - 16 GB Console RAM",
+        "gpuOrProcessor": "Xbox Optimized (Up to 4K Ultra HD)",
+        "additionalNotes": "Split-screen co-op fully supported"
+      }
+    },
+    {
+      "id": "game-ms-flight-sim",
+      "title": "Microsoft Flight Simulator (40th Anniversary)",
+      "platformCategory": "Xbox Games",
+      "platforms": [
+        "Xbox Series X|S"
+      ],
+      "category": "Simulation",
+      "installPriceGHS": 65,
+      "originalPriceGHS": 85,
+      "sizeGB": 130,
+      "coverImage": "",
+      "rating": 4.9,
+      "details": "Test your piloting skills against real-time atmospheric simulation, live weather, and true-to-life aerodynamics in aircraft ranging from light planes to wide-body commercial jets.",
+      "systemRequirements": {
+        "os": "Xbox Series X|S System Software",
+        "storage": "130 GB Free Internal NVMe SSD",
+        "ram": "16 GB GDDR6",
+        "gpuOrProcessor": "DirectX Ray-Tracing / Photogrammetry Engine",
+        "additionalNotes": "Fast offline world cache pre-installed for offline flying"
+      }
+    },
+    {
+      "id": "game-gta-v-pc",
+      "title": "Grand Theft Auto V: Enhanced (FiveM Ready)",
+      "platformCategory": "PC Games",
+      "platforms": [
+        "PC / Laptop"
+      ],
+      "category": "Action",
+      "installPriceGHS": 50,
+      "originalPriceGHS": 70,
+      "sizeGB": 95,
+      "coverImage": "/assets/hero/gtav_cover.jpg",
+      "rating": 5,
+      "badge": "FiveM Ready",
+      "details": "The benchmark open-world crime thriller in Los Santos. Pre-loaded with latest updates, optimized graphics profiles for Intel/AMD/NVIDIA laptops, and pre-configured for FiveM roleplay.",
+      "systemRequirements": {
+        "os": "Windows 10 / Windows 11 64-bit",
+        "storage": "95 GB SSD or Fast HDD Space",
+        "ram": "8 GB (16 GB Recommended for FiveM RP)",
+        "gpuOrProcessor": "Intel Core i5-6600 / AMD Ryzen 5 + NVIDIA GTX 1060 / AMD RX 580",
+        "additionalNotes": "DirectX 11 / 12 compatible audio and video"
+      }
+    },
+    {
+      "id": "game-cyberpunk-pc",
+      "title": "Cyberpunk 2077: Phantom Liberty 2.1",
+      "platformCategory": "PC Games",
+      "platforms": [
+        "PC / Laptop"
+      ],
+      "category": "RPG / Adventure",
+      "installPriceGHS": 55,
+      "originalPriceGHS": 75,
+      "sizeGB": 75,
+      "coverImage": "",
+      "rating": 4.9,
+      "badge": "Patch 2.1 + DLC",
+      "details": "An open-world, action-adventure RPG set in the megalopolis of Night City. Features revamped cyberware skill trees, vehicle combat, police chases, and the high-stakes spy thriller Phantom Liberty.",
+      "systemRequirements": {
+        "os": "Windows 10 / 11 64-bit",
+        "storage": "75 GB SSD (Solid State Drive Mandatory)",
+        "ram": "16 GB Dual-Channel RAM",
+        "gpuOrProcessor": "Intel Core i7-6700 / Ryzen 5 3600 + NVIDIA RTX 2060 (6GB) / Radeon RX 5700 XT",
+        "additionalNotes": "DLSS 3.5 / FSR 3 frame generation enabled"
+      }
+    },
+    {
+      "id": "game-fc-25-pc",
+      "title": "EA Sports FC 25 (PC / Laptop Edition)",
+      "platformCategory": "PC Games",
+      "platforms": [
+        "PC / Laptop"
+      ],
+      "category": "Sports",
+      "installPriceGHS": 60,
+      "originalPriceGHS": 80,
+      "sizeGB": 48,
+      "coverImage": "/assets/hero/fc25_cover.jpg",
+      "rating": 4.8,
+      "badge": "Latest Transfers",
+      "details": "The world's game on PC. Fully unlocked with 2024/2025 roster transfers, Career Mode enhancements, controller plug-and-play support for Xbox/PS controllers, and ultra-wide monitor scaling.",
+      "systemRequirements": {
+        "os": "Windows 10 / 11 64-bit",
+        "storage": "50 GB SSD or Fast HDD",
+        "ram": "8 GB Minimum (12 GB Recommended)",
+        "gpuOrProcessor": "Intel Core i5-6600K / Ryzen 5 1600 + GTX 1050 Ti / Radeon RX 570",
+        "additionalNotes": "Compatible with Xbox One / PS4 / PS5 gamepads natively"
+      }
+    },
+    {
+      "id": "game-cod-mw3-pc",
+      "title": "Call of Duty: Modern Warfare III (PC Edition)",
+      "platformCategory": "PC Games",
+      "platforms": [
+        "PC / Laptop"
+      ],
+      "category": "Shooter",
+      "installPriceGHS": 70,
+      "originalPriceGHS": 90,
+      "sizeGB": 135,
+      "coverImage": "",
+      "rating": 4.7,
+      "details": "Captain Price and Task Force 141 face off against the ultimate threat: Vladimir Makarov. Includes Open Combat Missions, modern tactical arsenal, and optimized graphics presets for high FPS.",
+      "systemRequirements": {
+        "os": "Windows 10 / 11 64-bit with latest updates",
+        "storage": "135 GB SSD Space",
+        "ram": "16 GB High-Speed RAM",
+        "gpuOrProcessor": "Intel Core i5-9600K / Ryzen 5 3600 + NVIDIA RTX 3060 / Radeon RX 6600 XT",
+        "additionalNotes": "Supports NVIDIA Reflex low latency and DLSS 3"
+      }
+    },
+    {
+      "id": "game-rdr2-pc",
+      "title": "Red Dead Redemption 2: Ultimate Edition",
+      "platformCategory": "PC Games",
+      "platforms": [
+        "PC / Laptop"
+      ],
+      "category": "RPG / Adventure",
+      "installPriceGHS": 55,
+      "originalPriceGHS": 75,
+      "sizeGB": 120,
+      "coverImage": "",
+      "rating": 5,
+      "badge": "Legendary Story",
+      "details": "America, 1899. The end of the Wild West era has begun. Arthur Morgan and the Van der Linde gang must rob, steal and fight their way across the rugged heartland of America to survive.",
+      "systemRequirements": {
+        "os": "Windows 10 / 11 64-bit",
+        "storage": "120 GB Storage Space",
+        "ram": "12 GB RAM",
+        "gpuOrProcessor": "Intel Core i7-4770K / Ryzen 5 1500X + NVIDIA GTX 1060 (6GB) / AMD Radeon RX 480",
+        "additionalNotes": "Vulkan API / DirectX 12 graphics engine"
+      }
+    },
+    {
+      "id": "game-wukong-pc",
+      "title": "Black Myth: Wukong (Full Offline Benchmark Edition)",
+      "platformCategory": "PC Games",
+      "platforms": [
+        "PC / Laptop"
+      ],
+      "category": "Action",
+      "installPriceGHS": 65,
+      "originalPriceGHS": 85,
+      "sizeGB": 130,
+      "coverImage": "",
+      "rating": 4.9,
+      "badge": "Ray-Tracing Ready",
+      "details": "Rooted in Chinese mythology and based on Journey to the West. As the Destined One, master staff techniques, transformations, spells, and battle legendary mythical adversaries.",
+      "systemRequirements": {
+        "os": "Windows 10 / 11 64-bit",
+        "storage": "130 GB SSD (NVMe Preferred)",
+        "ram": "16 GB DDR4/DDR5",
+        "gpuOrProcessor": "Intel Core i7-9700 / Ryzen 5 5500 + NVIDIA RTX 2060 / AMD RX 5700 XT",
+        "additionalNotes": "Unreal Engine 5 full Lumen lighting"
+      }
+    },
+    {
+      "id": "game-witcher-3-pc",
+      "title": "The Witcher 3: Wild Hunt Next-Gen Complete",
+      "platformCategory": "PC Games",
+      "platforms": [
+        "PC / Laptop"
+      ],
+      "category": "RPG / Adventure",
+      "installPriceGHS": 45,
+      "originalPriceGHS": 60,
+      "sizeGB": 60,
+      "coverImage": "",
+      "rating": 5,
+      "details": "Includes Hearts of Stone and Blood and Wine expansions, integrated Netflix series DLC, 4K textures, photorealistic ray tracing, and quality of life combat upgrades.",
+      "systemRequirements": {
+        "os": "Windows 10 / 11 64-bit",
+        "storage": "60 GB Free Space",
+        "ram": "16 GB RAM",
+        "gpuOrProcessor": "Intel Core i5-7400 + GTX 1070 / Radeon RX 480",
+        "additionalNotes": "DirectX 12 mode with DLSS / FSR 2.1"
+      }
+    },
+    {
+      "id": "game-codm-mobile",
+      "title": "Call of Duty: Mobile (Ultra HD 120FPS Texture Pack)",
+      "platformCategory": "Mobile Phone Games",
+      "platforms": [
+        "Android",
+        "iOS"
+      ],
+      "category": "Shooter",
+      "installPriceGHS": 30,
+      "originalPriceGHS": 45,
+      "sizeGB": 18,
+      "coverImage": "",
+      "rating": 4.8,
+      "badge": "High-Res Assets",
+      "details": "Pre-loaded with all high-definition operator textures, weapon skins, Battle Royale map cache, and Zombies mode data. Avoids 15GB+ in-app downloads over cellular data.",
+      "systemRequirements": {
+        "os": "Android 9.0+ / iOS 14.0+",
+        "storage": "20 GB Free Internal Device Storage",
+        "ram": "4 GB RAM (6 GB+ for 120FPS mode)",
+        "gpuOrProcessor": "Snapdragon 720G / Apple A12 Bionic or higher",
+        "additionalNotes": "Supports external Bluetooth gamepads (PS4/PS5/Xbox)"
+      }
+    },
+    {
+      "id": "game-efootball-mobile",
+      "title": "eFootball 2025 Mobile (Unlocked HD Clubs & Data)",
+      "platformCategory": "Mobile Phone Games",
+      "platforms": [
+        "Android",
+        "iOS"
+      ],
+      "category": "Sports",
+      "installPriceGHS": 30,
+      "originalPriceGHS": 45,
+      "sizeGB": 8,
+      "coverImage": "",
+      "rating": 4.7,
+      "badge": "Complete Patch",
+      "details": "Console-level tactile football on mobile with Unreal Engine touch controls. Pre-loaded with latest team rosters, authentic stadium audio, and 60FPS high graphic unlock.",
+      "systemRequirements": {
+        "os": "Android 8.0+ / iOS 13+",
+        "storage": "10 GB Free Storage Space",
+        "ram": "4 GB+ RAM",
+        "gpuOrProcessor": "Snapdragon 680 / MediaTek Helio G85 or better",
+        "additionalNotes": "Touch controls with configurable floating virtual sticks"
+      }
+    },
+    {
+      "id": "game-genshin-mobile",
+      "title": "Genshin Impact Mobile (Full 32GB World Cache)",
+      "platformCategory": "Mobile Phone Games",
+      "platforms": [
+        "Android",
+        "iOS"
+      ],
+      "category": "RPG / Adventure",
+      "installPriceGHS": 35,
+      "originalPriceGHS": 50,
+      "sizeGB": 32,
+      "coverImage": "",
+      "rating": 4.9,
+      "badge": "Zero Mobile Data",
+      "details": "Massive open-world action RPG across Teyvat. Pre-installed with all seven regions (Fontaine, Natlan, Sumeru), voice-over audio packs, and shader caches to bypass 30GB cellular downloads.",
+      "systemRequirements": {
+        "os": "Android 10+ / iOS 15+",
+        "storage": "35 GB Free Internal Storage",
+        "ram": "6 GB RAM Minimum (8 GB Recommended)",
+        "gpuOrProcessor": "Snapdragon 870 / Dimensity 8100 / Apple A14 Bionic or newer",
+        "additionalNotes": "High thermal throttling headroom advised"
+      }
+    },
+    {
+      "id": "game-gta-sa-mobile",
+      "title": "Grand Theft Auto: San Andreas (The Definitive Edition Mobile)",
+      "platformCategory": "Mobile Phone Games",
+      "platforms": [
+        "Android",
+        "iOS"
+      ],
+      "category": "Action",
+      "installPriceGHS": 30,
+      "originalPriceGHS": 45,
+      "sizeGB": 12,
+      "coverImage": "",
+      "rating": 4.8,
+      "details": "The iconic classic rebuilt for mobile with high-resolution lighting, enhanced character models, refined classic weapon wheel, and gyro aiming support.",
+      "systemRequirements": {
+        "os": "Android 11+ / iOS 16+",
+        "storage": "14 GB Free Internal Memory",
+        "ram": "4 GB RAM",
+        "gpuOrProcessor": "Qualcomm Snapdragon 7-series / Apple A13+",
+        "additionalNotes": "Native physical gamepad support"
+      }
+    },
+    {
+      "id": "game-pubg-mobile",
+      "title": "PUBG Mobile (Ultra HD 90FPS Asset Pack)",
+      "platformCategory": "Mobile Phone Games",
+      "platforms": [
+        "Android",
+        "iOS"
+      ],
+      "category": "Shooter",
+      "installPriceGHS": 30,
+      "originalPriceGHS": 45,
+      "sizeGB": 15,
+      "coverImage": "",
+      "rating": 4.7,
+      "details": "Battle Royale 100-player tactical combat. Pre-installed with Erangel, Miramar, Sanhok HD resource packs, weapon sound enhancements, and 90FPS smooth profile.",
+      "systemRequirements": {
+        "os": "Android 10+ / iOS 14+",
+        "storage": "16 GB Free Storage",
+        "ram": "4 GB - 8 GB RAM",
+        "gpuOrProcessor": "Adreno 618+ / Mali-G76+ / Apple A12+",
+        "additionalNotes": "Gyroscope aiming calibrated"
+      }
+    },
+    {
+      "id": "game-gow-3-classic",
+      "title": "God of War III Remastered",
+      "platformCategory": "Console Classics",
+      "platforms": [
+        "PS3",
+        "PS4"
+      ],
+      "category": "Action",
+      "installPriceGHS": 35,
+      "originalPriceGHS": 50,
+      "sizeGB": 42,
+      "coverImage": "",
+      "rating": 5,
+      "badge": "Classic Masterpiece",
+      "details": "Kratos climbs Mount Olympus to unleash pure Spartan carnage upon Zeus and the Olympian gods. 1080p 60FPS visceral hack-and-slash action with all original DLC costumes.",
+      "systemRequirements": {
+        "os": "PS4 / PS3 System Software",
+        "storage": "42 GB Internal HDD or SSD",
+        "ram": "PlayStation Hardware Architecture",
+        "gpuOrProcessor": "Cell Broadband Engine (PS3) / PS4 APU",
+        "additionalNotes": "DualShock 3 / DualShock 4 Controller"
+      }
+    },
+    {
+      "id": "game-gta-sa-classic",
+      "title": "Grand Theft Auto: San Andreas (Original Classic)",
+      "platformCategory": "Console Classics",
+      "platforms": [
+        "PS3",
+        "Xbox 360",
+        "PC"
+      ],
+      "category": "Action",
+      "installPriceGHS": 25,
+      "originalPriceGHS": 40,
+      "sizeGB": 4.5,
+      "coverImage": "",
+      "rating": 5,
+      "badge": "Retro Legend",
+      "details": "Follow CJ through Los Santos, San Fierro, and Las Venturas in 1992. Uncensored classic soundtrack with West Coast hip-hop, turf wars, gym training, and driving schools.",
+      "systemRequirements": {
+        "os": "PS3 / Xbox 360 / Windows XP/7/10/11",
+        "storage": "5 GB Free Space",
+        "ram": "512 MB Console / 2 GB PC RAM",
+        "gpuOrProcessor": "Any standard console or modern integrated graphics",
+        "additionalNotes": "Original cheat codes fully supported"
+      }
+    },
+    {
+      "id": "game-nfs-most-wanted-2005",
+      "title": "Need for Speed: Most Wanted (Black Edition - 2005)",
+      "platformCategory": "Console Classics",
+      "platforms": [
+        "PS3",
+        "Xbox 360",
+        "PC"
+      ],
+      "category": "Racing",
+      "installPriceGHS": 25,
+      "originalPriceGHS": 40,
+      "sizeGB": 3.5,
+      "coverImage": "",
+      "rating": 5,
+      "badge": "Blacklist #1",
+      "details": "The undisputed king of street racing. Outrun Rockport Police Department in heat level 5 pursuits, climb the 15 Blacklist rivals, and win back your custom BMW M3 GTR.",
+      "systemRequirements": {
+        "os": "PS3 / Xbox 360 / Windows 7/10/11 (Widescreen Patch)",
+        "storage": "4 GB Free Drive Space",
+        "ram": "1 GB - 2 GB RAM",
+        "gpuOrProcessor": "Legacy Direct3D 9.0c / Modern Intel UHD Graphics",
+        "additionalNotes": "Pre-patched with 1080p/4K 60FPS widescreen fix"
+      }
+    },
+    {
+      "id": "game-rdr-1-classic",
+      "title": "Red Dead Redemption (Original + Undead Nightmare)",
+      "platformCategory": "Console Classics",
+      "platforms": [
+        "PS3",
+        "Xbox 360"
+      ],
+      "category": "RPG / Adventure",
+      "installPriceGHS": 35,
+      "originalPriceGHS": 50,
+      "sizeGB": 10,
+      "coverImage": "",
+      "rating": 4.9,
+      "details": "John Marston's iconic frontier western saga across New Austin and Nuevo Paraíso. Includes the full zombie horror expansion Undead Nightmare with mythic horses.",
+      "systemRequirements": {
+        "os": "PS3 (HEN / CFW) or Xbox 360 (RGH / JTAG / Retail)",
+        "storage": "10 GB Free Console Storage",
+        "ram": "512 MB System Memory",
+        "gpuOrProcessor": "Xenos / RSX Reality Synthesizer",
+        "additionalNotes": "Controller vibration and Dead Eye aiming supported"
+      }
+    },
+    {
+      "id": "game-pes-2013-classic",
+      "title": "PES 2013 / eFootball Season 2024 Patch (PS3 / PC)",
+      "platformCategory": "Console Classics",
+      "platforms": [
+        "PS3",
+        "PC"
+      ],
+      "category": "Sports",
+      "installPriceGHS": 30,
+      "originalPriceGHS": 45,
+      "sizeGB": 12,
+      "coverImage": "",
+      "rating": 5,
+      "badge": "Fan Favorite",
+      "details": "The most beloved Pro Evolution Soccer engine of all time, completely modernized with the latest 2024/2025 squads, modern kits, HD boot packs, and UEFA Champions League scoreboards.",
+      "systemRequirements": {
+        "os": "PS3 (All models) or Windows PC",
+        "storage": "12 GB Free Storage",
+        "ram": "Standard PS3 Memory / 2 GB PC",
+        "gpuOrProcessor": "PS3 GPU / PC Dual-Core",
+        "additionalNotes": "Master League with updated wonderkids pre-loaded"
+      }
+    },
+    {
+      "id": "game-mortal-kombat-komplete",
+      "title": "Mortal Kombat: Komplete Edition",
+      "platformCategory": "Console Classics",
+      "platforms": [
+        "PS3",
+        "Xbox 360",
+        "PC"
+      ],
+      "category": "Action",
+      "installPriceGHS": 30,
+      "originalPriceGHS": 45,
+      "sizeGB": 15,
+      "coverImage": "",
+      "rating": 4.8,
+      "details": "The definitive 2.5D tournament fighter that rebooted the franchise. Includes all DLC warriors: Skarlet, Kenshi, Rain, and the nightmare icon Freddy Krueger with X-Ray moves.",
+      "systemRequirements": {
+        "os": "PS3 / Xbox 360 / Windows 7/10/11",
+        "storage": "15 GB Storage",
+        "ram": "2 GB - 4 GB RAM",
+        "gpuOrProcessor": "DirectX 9 / 10 / 11 graphics",
+        "additionalNotes": "Supports 2-player arcade stick and controller multiplayer"
+      }
+    }
+  ],
+  "updatedAt": "2026-12-01T12:52:39.753Z"
+}

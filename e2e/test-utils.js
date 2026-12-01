@@ -7,7 +7,32 @@ const puppeteer = require('puppeteer-core');
 const http = require('http');
 const { spawn } = require('child_process');
 
-const CHROME_PATH = process.env.CHROME_BIN || '/usr/bin/google-chrome';
+const fs = require('fs');
+
+function resolveChromePath() {
+  if (process.env.CHROME_BIN) return process.env.CHROME_BIN;
+  const candidates = [
+    '/usr/bin/google-chrome',
+    '/usr/bin/google-chrome-stable',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+    '/var/lib/flatpak/app/com.google.Chrome/current/active/files/extra/chrome',
+    `${process.env.HOME}/.local/share/flatpak/app/com.google.Chrome/current/active/files/extra/chrome`,
+    '/var/lib/flatpak/app/org.chromium.Chromium/current/active/files/chromium/chrome',
+    '/snap/bin/chromium',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  ];
+  return candidates.find((p) => {
+    try {
+      fs.accessSync(p, fs.constants.X_OK);
+      return true;
+    } catch {
+      return false;
+    }
+  }) || '/usr/bin/google-chrome';
+}
+
+const CHROME_PATH = resolveChromePath();
 const BASE_URL = process.env.APP_URL || 'http://localhost:3000';
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

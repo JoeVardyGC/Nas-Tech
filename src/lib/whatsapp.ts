@@ -14,6 +14,9 @@ export const SHOP_ADDRESS_FULL = 'Sawaba, near St. Patrick Hotel, Kumasi, Ashant
 /** Generic link (no time-based greeting, safe for server rendering). */
 export const SHOP_WHATSAPP_LINK = `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent('Hello Nas Tech! I would like to make an enquiry.')}`;
 
+/** Repairs are handled in person; site links open a WhatsApp chat to book one. */
+export const REPAIR_WHATSAPP_LINK = `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent('Hello Nas Tech! I would like to book a repair.')}`;
+
 export function whatsappUrl(text?: string) {
   return text
     ? `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(text)}`

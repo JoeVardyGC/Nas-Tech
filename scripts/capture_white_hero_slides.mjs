@@ -2,7 +2,14 @@ import puppeteer from 'puppeteer-core';
 import fs from 'fs';
 import path from 'path';
 
-const CHROME_PATH = process.env.CHROME_BIN || '/usr/bin/google-chrome';
+const { existsSync } = await import('node:fs');
+const CHROME_PATH = process.env.CHROME_BIN || [
+  '/usr/bin/google-chrome',
+  '/usr/bin/google-chrome-stable',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+  '/var/lib/flatpak/app/com.google.Chrome/current/active/files/extra/chrome',
+].find((p) => existsSync(p)) || '/usr/bin/google-chrome';
 const BASE_URL = process.env.BASE_URL || 'http://localhost:3000';
 const ARTIFACT_DIR = process.env.ARTIFACT_DIR || '/home/thejoevardy/.gemini/antigravity/brain/2ec82e21-9b1d-40d3-b5d8-87025970677e';
 

@@ -29,10 +29,7 @@ export default function HeroCarousel({
   const [direction, setDirection] = useState<number>(1);
   const [hoveredDot, setHoveredDot] = useState<number | null>(null);
 
-  // Pause state triggers
-  const [isHovered, setIsHovered] = useState<boolean>(false);
-  const [isTouchHeld, setIsTouchHeld] = useState<boolean>(false);
-  const [isInteracting, setIsInteracting] = useState<boolean>(false);
+  // Autoplay never pauses for hover/touch/clicks; it only idles while the tab is hidden
   const [isDocumentHidden, setIsDocumentHidden] = useState<boolean>(false);
 
   // Coordinates for touch gestures
@@ -44,15 +41,13 @@ export default function HeroCarousel({
   const lastTimeRef = useRef<number>(performance.now());
   const progressBarRef = useRef<HTMLDivElement>(null);
 
-  // Master pause condition
-  const isPaused = isHovered || isTouchHeld || isInteracting || isDocumentHidden;
+  const isPaused = isDocumentHidden;
   const isPausedRef = useRef<boolean>(isPaused);
   isPausedRef.current = isPaused;
 
   // Slide navigation handlers
   const goToSlide = useCallback(
     (index: SlideIndex) => {
-      setIsHovered(false);
       elapsedRef.current = 0;
       if (progressBarRef.current) {
         progressBarRef.current.style.transform = 'scaleX(0)';
@@ -161,7 +156,6 @@ export default function HeroCarousel({
 
   // 4. Touch Handlers for Mobile Hold & Swipe
   const handleTouchStart = (e: TouchEvent<HTMLElement>) => {
-    setIsTouchHeld(true);
     if (e.touches && e.touches[0]) {
       touchStartX.current = e.touches[0].clientX;
       touchStartY.current = e.touches[0].clientY;
@@ -169,7 +163,6 @@ export default function HeroCarousel({
   };
 
   const handleTouchEnd = (e: TouchEvent<HTMLElement>) => {
-    setIsTouchHeld(false);
     if (e.changedTouches && e.changedTouches[0]) {
       const touchEndX = e.changedTouches[0].clientX;
       const touchEndY = e.changedTouches[0].clientY;
@@ -184,10 +177,6 @@ export default function HeroCarousel({
         }
       }
     }
-  };
-
-  const handleTouchCancel = () => {
-    setIsTouchHeld(false);
   };
 
   const currentMeta = SLIDE_METADATA[activeSlide];
@@ -210,25 +199,8 @@ export default function HeroCarousel({
       aria-live="polite"
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      onMouseEnter={(e) => {
-        if (e.clientX <= 0 && e.clientY <= 0) return;
-        setIsHovered(true);
-      }}
-      onMouseMove={(e) => {
-        if (e.clientX <= 0 && e.clientY <= 0) {
-          setIsHovered(false);
-          setIsInteracting(false);
-          return;
-        }
-        setIsHovered(true);
-      }}
-      onMouseLeave={() => {
-        setIsHovered(false);
-        setIsInteracting(false);
-      }}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      onTouchCancel={handleTouchCancel}
       className={`hero-carousel relative w-full min-h-[680px] sm:min-h-[660px] lg:min-h-[calc(100vh-80px)] lg:min-h-[calc(100dvh-80px)] flex flex-col justify-between overflow-hidden select-none bg-gradient-to-b from-white via-slate-50 to-blue-50/20 text-slate-900 font-sans focus:outline-none transform-gpu will-change-transform duration-500 ${className}`}
     >
       {/* Screen Reader Live Announcements */}
@@ -264,8 +236,6 @@ export default function HeroCarousel({
               <SlideComponent
                 isActive={isCurrent}
                 theme={meta.navbarTheme}
-                onInteractionStart={() => setIsInteracting(true)}
-                onInteractionEnd={() => setIsInteracting(false)}
               />
             </div>
           );
@@ -312,14 +282,6 @@ export default function HeroCarousel({
         <div
           role="toolbar"
           aria-label="Carousel navigation controls"
-          onMouseEnter={(e) => {
-            e.stopPropagation();
-            setIsHovered(false);
-          }}
-          onMouseMove={(e) => {
-            e.stopPropagation();
-            setIsHovered(false);
-          }}
           className="pointer-events-auto relative inline-flex items-center space-x-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/95 backdrop-blur-2xl border border-slate-200/90 shadow-[0_12px_36px_-6px_rgba(0,114,245,0.12),0_2px_6px_rgba(0,0,0,0.04)] font-sans"
         >
           {/* Specular Top Rim Sheen */}
@@ -367,7 +329,7 @@ export default function HeroCarousel({
                     onMouseEnter={() => setHoveredDot(index)}
                     className={`relative flex items-center justify-center transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 font-sans ${
                       isSelected
-                        ? 'w-24 sm:w-28 h-5 sm:h-5.5 rounded-full bg-slate-100 border border-slate-200/90 overflow-hidden shadow-inner'
+                        ? 'w-24 sm:w-28 h-5 sm:h-5.5 rounded-full bg-slate-800 border border-slate-700 overflow-hidden shadow-inner'
                         : 'w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-slate-300 hover:bg-blue-500 hover:scale-125'
                     }`}
                   >

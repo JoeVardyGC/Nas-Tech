@@ -6,12 +6,13 @@ import CategoryFilter from '@/components/CategoryFilter';
 import ProductCard from '@/components/ProductCard';
 import ProductDetailModal from '@/components/ProductDetailModal';
 import GameInstallerHub from '@/components/GameInstallerHub';
-import RepairAndTrackingHub from '@/components/RepairAndTrackingHub';
-import { PRODUCTS } from '@/data/products';
+import { useCatalog } from '@/context/CatalogContext';
+import { REPAIR_WHATSAPP_LINK } from '@/lib/whatsapp';
 import { Product, ProductCategory } from '@/types';
 import { Gamepad2, HardDrive, Wrench, Sparkles, MapPin, CheckCircle2 } from 'lucide-react';
 
 export default function HomePage() {
+  const { products } = useCatalog();
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory>('all');
   const [selectedCondition, setSelectedCondition] = useState<string>('All Conditions');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -19,7 +20,7 @@ export default function HomePage() {
 
   // Filtered products list
   const filteredProducts = useMemo(() => {
-    return PRODUCTS.filter((product) => {
+    return products.filter((product) => {
       // Category match
       if (selectedCategory !== 'all' && product.category !== selectedCategory) {
         return false;
@@ -46,19 +47,19 @@ export default function HomePage() {
 
       return true;
     });
-  }, [selectedCategory, selectedCondition, searchQuery]);
+  }, [products, selectedCategory, selectedCondition, searchQuery]);
 
   return (
-    <div className="min-h-screen space-y-16 pb-20 overflow-x-hidden">
+    <div className="min-h-screen space-y-12 sm:space-y-16 pb-12 sm:pb-16 overflow-x-hidden">
       
       {/* 1. 5-Slide Dynamic Hero Carousel System */}
       <HeroCarousel />
 
       {/* 2. Fast Trust & Ghanaian In-Shop Assurance Bar */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-5 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1 sm:gap-4 p-3 sm:p-5 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
           <div className="flex items-center space-x-3 p-2">
-            <div className="w-11 h-11 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-700">
+            <div className="w-11 h-11 shrink-0 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-700">
               <Gamepad2 className="w-6 h-6" />
             </div>
             <div>
@@ -68,7 +69,7 @@ export default function HomePage() {
           </div>
 
           <div className="flex items-center space-x-3 p-2">
-            <div className="w-11 h-11 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-700">
+            <div className="w-11 h-11 shrink-0 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-700">
               <HardDrive className="w-6 h-6" />
             </div>
             <div>
@@ -78,7 +79,7 @@ export default function HomePage() {
           </div>
 
           <div className="flex items-center space-x-3 p-2">
-            <div className="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
+            <div className="w-11 h-11 shrink-0 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
               <CheckCircle2 className="w-6 h-6" />
             </div>
             <div>
@@ -87,15 +88,20 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="flex items-center space-x-3 p-2">
-            <div className="w-11 h-11 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700">
+          <a
+            href={REPAIR_WHATSAPP_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center space-x-3 p-2 rounded-2xl hover:bg-amber-50/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          >
+            <div className="w-11 h-11 shrink-0 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700">
               <Wrench className="w-6 h-6" />
             </div>
             <div>
               <div className="text-sm font-bold text-slate-900">Hardware Repairs</div>
-              <div className="text-[11px] text-slate-500 font-medium">HDMI Ports & Overheating Fix</div>
+              <div className="text-[11px] text-slate-500 font-medium">Book a repair on WhatsApp</div>
             </div>
-          </div>
+          </a>
         </div>
       </section>
 
@@ -109,14 +115,14 @@ export default function HomePage() {
               <Sparkles className="w-3.5 h-3.5" />
               <span>SHOP INVENTORY // KUMASI SHOWROOM</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              HARDWARE, GAME DISCS & ACCESSORIES
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight text-balance">
+              Hardware, game discs & accessories
             </h2>
-            <p className="text-xs text-slate-500 mt-1 font-medium">
+            <p className="text-sm text-slate-600 mt-1.5 max-w-prose">
               All prices displayed in Ghanaian Cedis (GH₵). Available for immediate shop pickup in Kumasi or dispatch.
             </p>
           </div>
-          <div className="text-xs text-slate-500 font-semibold">
+          <div className="text-xs text-slate-500 font-semibold" aria-live="polite">
             Showing <strong className="text-slate-900 font-extrabold">{filteredProducts.length}</strong> items in stock
           </div>
         </div>
@@ -152,7 +158,7 @@ export default function HomePage() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
             {filteredProducts.map((product) => (
               <ProductCard
                 key={product.id}
@@ -170,12 +176,7 @@ export default function HomePage() {
         <GameInstallerHub />
       </section>
 
-      {/* 5. CONSOLE, GAMEPAD & LAPTOP REPAIR WORKSHOP + TRACKER */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <RepairAndTrackingHub />
-      </section>
-
-      {/* 6. Product Detail Modal */}
+      {/* 5. Product Detail Modal */}
       <ProductDetailModal
         product={activeModalProduct}
         onClose={() => setActiveModalProduct(null)}

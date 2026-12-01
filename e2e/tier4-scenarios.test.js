@@ -134,12 +134,19 @@ test('T4.S04: Scenario 4: Direct-to-Drive In-Person Game Pre-Load Customer in Ad
   if (!checkMounted(t)) return;
   // 1. Navigate to Slide 4
   const dots = await page.$$('[role="tab"], [data-indicator-index], button[aria-label*="Slide"]');
-  if (dots.length >= 4) await dots[3].click();
-  await sleep(400);
+  // Dismiss any drawer/modal left open by a previous scenario, then activate the dot directly
+  await page.keyboard.press('Escape');
+  if (dots.length >= 4) await dots[3].evaluate((el) => el.click());
+  await page
+    .waitForFunction(
+      () => /2,?000 games/i.test(document.body.innerText),
+      { timeout: 3000 }
+    )
+    .catch(() => {});
 
   // 2. Verify headline & Adum, Kumasi subtitle
   const text = await page.evaluate(() => document.body.innerText);
-  assert.ok(text.includes('2,000 Games') || text.includes('2000 Games'), '2,000 Games header verified');
+  assert.ok(/2,?000 games/i.test(text), '2,000 Games header verified');
   assert.ok(text.includes('ADUM') || text.includes('KUMASI'), 'Adum, Kumasi subtitle verified');
 
   // 3. Click category launcher card

@@ -14,15 +14,16 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>('light');
 
+  // The components only have light-mode styles, so the site is locked to light
+  // mode. This also clears a 'dark' choice saved by the old toggle button.
+  // To bring dark mode back, add `dark:` styles to the components first.
   useEffect(() => {
-    const saved = localStorage.getItem('nas_tech_theme') as Theme;
-    if (saved) {
-      setTheme(saved);
-      document.documentElement.classList.toggle('dark', saved === 'dark');
-    } else {
-      setTheme('light');
-      document.documentElement.classList.remove('dark');
+    try {
+      localStorage.removeItem('nas_tech_theme');
+    } catch {
+      // storage unavailable (private mode) — nothing to clear
     }
+    document.documentElement.classList.remove('dark');
   }, []);
 
   const toggleTheme = () => {

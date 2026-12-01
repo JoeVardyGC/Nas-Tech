@@ -5,8 +5,6 @@ import {
   Gamepad2,
   Search,
   ShoppingBag,
-  Sun,
-  Moon,
   MessageSquare,
   Flame,
   Wrench,
@@ -24,12 +22,11 @@ import {
   Laptop,
   Disc
 } from 'lucide-react';
-import { useTheme } from '@/context/ThemeContext';
 import { useCart } from '@/context/CartContext';
-import { PRODUCTS } from '@/data/products';
-import { INSTALLABLE_GAMES } from '@/data/servicesData';
+import { useCatalog } from '@/context/CatalogContext';
 import { Product } from '@/types';
 import WhatsAppIcon from '@/components/icons/WhatsAppIcon';
+import { REPAIR_WHATSAPP_LINK } from '@/lib/whatsapp';
 
 type SearchCategory = 'all' | 'consoles' | 'laptops' | 'discs' | 'parts' | 'games';
 
@@ -43,8 +40,8 @@ const CATEGORY_LABELS: Record<SearchCategory, string> = {
 };
 
 export default function Navbar() {
-  const { theme, toggleTheme } = useTheme();
   const { cartCount, setIsCartOpen, addToCart, formatGHS } = useCart();
+  const { products: PRODUCTS, games: INSTALLABLE_GAMES } = useCatalog();
 
   // Search State
   const [searchQuery, setSearchQuery] = useState('');
@@ -419,19 +416,6 @@ export default function Navbar() {
               <span>WhatsApp Chat</span>
             </a>
 
-            {/* Dark / Light Toggle */}
-            <button
-              onClick={toggleTheme}
-              aria-label="Toggle theme"
-              className="p-2 sm:p-2.5 rounded-full border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all active:scale-95"
-            >
-              {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-amber-500" />
-              ) : (
-                <Moon className="w-4 h-4 text-slate-600" />
-              )}
-            </button>
-
             {/* Cart Drawer Trigger */}
             <button
               onClick={() => setIsCartOpen(true)}
@@ -489,7 +473,7 @@ export default function Navbar() {
         <nav aria-label="Store navigation">
           <a href="#storefront">Consoles</a>
           <a href="#installations">In-Shop Game Installs</a>
-          <a href="#repairs">Repair Lab</a>
+          <a href={REPAIR_WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">Repair Lab</a>
           <a href="#storefront">Hot Deals</a>
         </nav>
       </div>
@@ -563,7 +547,8 @@ export default function Navbar() {
               </a>
 
               <a
-                href="#repairs"
+                href={REPAIR_WHATSAPP_LINK}
+                target="_blank" rel="noopener noreferrer"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="p-3 rounded-2xl bg-slate-50 hover:bg-amber-50 text-slate-900 hover:text-amber-800 flex items-center justify-between border border-slate-200/70 transition-all group"
               >

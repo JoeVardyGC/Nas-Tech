@@ -4,9 +4,12 @@ import './globals.css';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { CartProvider } from '@/context/CartContext';
 import { WhatsAppProvider } from '@/context/WhatsAppContext';
-import Navbar from '@/components/Navbar';
-import CartDrawer from '@/components/CartDrawer';
-import Footer from '@/components/Footer';
+import { CatalogProvider } from '@/context/CatalogContext';
+import SiteChrome from '@/components/SiteChrome';
+import { getPublicCatalog } from '@/lib/catalog/store';
+
+// Catalog is edited from /admin, so render per request instead of at build time.
+export const dynamic = 'force-dynamic';
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -20,21 +23,22 @@ export const metadata: Metadata = {
   description: 'Nas Tech Ghana (Sawaba, near St. Patrick Hotel, Kumasi): Buy Xbox & PS5 consoles, gaming laptops, game discs, and parts. In-person game installation and console/laptop repairs.',
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const catalog = await getPublicCatalog();
+
   return (
     <html lang="en">
       <body className={`${montserrat.className} ${montserrat.variable} font-sans min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-blue-600 selection:text-white overflow-x-hidden`}>
         <ThemeProvider>
           <WhatsAppProvider>
             <CartProvider>
-              <Navbar />
-              <main className="flex-1">{children}</main>
-              <CartDrawer />
-              <Footer />
+              <CatalogProvider products={catalog.products} games={catalog.games}>
+                <SiteChrome>{children}</SiteChrome>
+              </CatalogProvider>
             </CartProvider>
           </WhatsAppProvider>
         </ThemeProvider>

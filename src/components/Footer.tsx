@@ -3,10 +3,11 @@
 import React from 'react';
 import { Gamepad2, MapPin, Phone, Clock, ShieldCheck } from 'lucide-react';
 import WhatsAppIcon from '@/components/icons/WhatsAppIcon';
+import { REPAIR_WHATSAPP_LINK } from '@/lib/whatsapp';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-white text-slate-600 text-xs mt-16">
+    <footer className="border-t border-slate-200 bg-white text-slate-600 text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           
@@ -47,14 +48,14 @@ export default function Footer() {
             <h4 className="font-bold text-slate-900 text-xs uppercase tracking-wider">In-Shop Workshop Services</h4>
             <ul className="space-y-2 text-xs">
               <li><a href="#installations" className="hover:text-blue-600 transition-colors">Direct-to-Drive Game Pre-Loads</a></li>
-              <li><a href="#repairs" className="hover:text-blue-600 transition-colors">Xbox & PS5 HDMI Port Micro-Soldering</a></li>
-              <li><a href="#repairs" className="hover:text-blue-600 transition-colors">PS5 Liquid Metal Clean & Overheating Overhaul</a></li>
-              <li><a href="#repairs" className="hover:text-blue-600 transition-colors">Laptop Screen, Battery & SSD Upgrades</a></li>
+              <li><a href={REPAIR_WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">Xbox & PS5 HDMI Port Micro-Soldering</a></li>
+              <li><a href={REPAIR_WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">PS5 Liquid Metal Clean & Overheating Overhaul</a></li>
+              <li><a href={REPAIR_WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">Laptop Screen, Battery & SSD Upgrades</a></li>
             </ul>
           </div>
 
           {/* Physical Location in Ghana */}
-          <div className="space-y-3">
+          <div id="visit" className="space-y-3 scroll-mt-24">
             <h4 className="font-bold text-slate-900 text-xs uppercase tracking-wider">Visit Our Kumasi Shop</h4>
             <div className="space-y-2.5 text-xs text-slate-600">
               <div className="flex items-start space-x-2.5">
@@ -73,11 +74,11 @@ export default function Footer() {
                 <a
                   href="https://wa.me/233551659683"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 font-bold transition-all shadow-xs"
                 >
                   <WhatsAppIcon colored className="w-4 h-4 shrink-0" />
-                  <span>Chat With Us On WhatsApp (+233 55 165 9683)</span>
+                  <span>Chat with us on WhatsApp</span>
                 </a>
               </div>
             </div>
@@ -89,9 +90,6 @@ export default function Footer() {
         <div className="pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between text-slate-500 text-[11px] space-y-3 sm:space-y-0">
           <div>
             © {new Date().getFullYear()} Nas Tech Gaming Ghana. All rights reserved. Prices in Ghanaian Cedis (GH₵).
-          </div>
-          <div className="flex space-x-4">
-            <span className="text-slate-400 font-sans">Next.js 14 • Three.js • Primary Light Theme</span>
           </div>
         </div>
       </div>
